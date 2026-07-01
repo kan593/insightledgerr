@@ -246,7 +246,7 @@ function asset(rowId) {
 
 function assetPrice(assetRow) {
   const providerId = assetRow.externalAssetId || coin[assetRow.assetSymbol];
-  const cached = providerId && state.prices[providerId];
+  const cached = (providerId && state.prices[providerId]) || state.prices[assetRow.assetSymbol];
   if (assetRow.assetType === "cryptocurrency" && cached && Number.isFinite(cached.price)) {
     return { price: cached.price, change24h: cached.change24h || 0, stale: !!cached.stale };
   }
@@ -460,7 +460,7 @@ function renderCalendar(rows) {
     const date = addDays(month, index - firstOffset);
     const dateKey = key(date);
     const muted = date.getMonth() !== month.getMonth();
-    const trades = muted ? [] : rows.filter((trade) => trade.status === "closed" && trade.closeDate === dateKey);
+    const trades = muted ? [] : rows.filter((trade) => trade.status === "closed" && (trade.closeDate || trade.openDate) === dateKey);
     const net = trades.reduce((sum, trade) => sum + trade.net, 0);
     const button = document.createElement("button");
     const day = document.createElement("strong");
@@ -638,10 +638,22 @@ async function refresh({ silent = false } = {}) {
   }
   el.refresh.disabled = true;
   try {
-    let next = await fetchCoinGecko(ids);
-    if (!Object.keys(next).length) next = await fetchCoinbase(ids);
+    let next = {};
+    try {
+      next = await fetchCoinGecko(ids);
+    } catch {}
+    const missing = ids.filter((providerId) => !next[providerId]);
+    if (missing.length) {
+      try {
+        next = { ...next, ...await fetchCoinbase(missing) };
+      } catch {}
+    }
     if (!Object.keys(next).length) throw new Error("No prices returned");
     state.prices = { ...state.prices, ...next };
+    Object.entries(next).forEach(([providerId, value]) => {
+      const symbol = coinSymbol[providerId];
+      if (symbol) state.prices[symbol] = value;
+    });
     state.updated = new Date().toISOString();
     savePrices();
     if (!silent) notify("Prices refreshed.", "success");
