@@ -852,11 +852,27 @@ function normalizeCsvDate(value) {
   const raw = String(value || "").trim();
   if (!raw) return "";
   if (/^\d+(\.\d+)?$/.test(raw)) {
-    const serial = Number(raw);
-    if (serial > 20000 && serial < 80000) {
-      const excelDate = new Date(Math.round((serial - 25569) * 86400 * 1000));
+    const numeric = Number(raw);
+    if (numeric > 1000000000000) {
+      const date = new Date(numeric);
+      if (!Number.isNaN(date.getTime())) return key(date);
+    }
+    if (numeric > 1000000000) {
+      const date = new Date(numeric * 1000);
+      if (!Number.isNaN(date.getTime())) return key(date);
+    }
+    if (numeric > 20000 && numeric < 80000) {
+      const excelDate = new Date(Math.round((numeric - 25569) * 86400 * 1000));
       if (!Number.isNaN(excelDate.getTime())) return key(excelDate);
     }
+  }
+  const dateTimeParts = raw.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?(?:\s*[AP]M)?)?$/i);
+  if (dateTimeParts) {
+    const year = Number(dateTimeParts[3].length === 2 ? `20${dateTimeParts[3]}` : dateTimeParts[3]);
+    const month = Number(dateTimeParts[1]);
+    const day = Number(dateTimeParts[2]);
+    const date = new Date(year, month - 1, day);
+    if (!Number.isNaN(date.getTime())) return key(date);
   }
   const iso = parseDate(raw);
   if (iso) return key(iso);
@@ -872,12 +888,16 @@ function normalizeCsvDate(value) {
 }
 
 function csvDateField(row, names) {
-  const explicit = normalizeCsvDate(field(row, names));
-  if (explicit) return explicit;
   const wanted = names.map((name) => name.toLowerCase().replace(/[^a-z0-9]/g, ""));
   for (const [header, value] of Object.entries(row)) {
-    const lower = header.toLowerCase();
-    const looksRelevant = wanted.some((name) => lower.includes(name)) || lower.includes("date") || lower.includes("time");
+    const normalizedHeader = header.toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (!wanted.includes(normalizedHeader)) continue;
+    const parsed = normalizeCsvDate(value);
+    if (parsed) return parsed;
+  }
+  for (const [header, value] of Object.entries(row)) {
+    const normalizedHeader = header.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const looksRelevant = wanted.some((name) => normalizedHeader.includes(name));
     if (!looksRelevant) continue;
     const parsed = normalizeCsvDate(value);
     if (parsed) return parsed;
@@ -892,8 +912,8 @@ async function importCsv(file) {
   rows.forEach((row) => {
     const symbol = String(field(row, ["symbol", "asset", "ticker", "coin", "instrument", "market", "pair"]) || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/USD$|USDT$/, "");
     const pnl = field(row, ["pnl", "pl", "netpnl", "netpl", "profit", "profitloss", "realizedpnl", "realizedpl", "amount"]);
-    const entry = field(row, ["entryPrice", "entry", "entryprice", "openprice", "price", "avgprice"]);
-    const exit = field(row, ["exitPrice", "exit", "exitprice", "closeprice", "closingprice"]);
+    const entry = field(row, ["buyPrice", "boughtPrice", "purchasePrice", "entryPrice", "entry", "entryprice", "openprice", "price", "avgprice"]);
+    const exit = field(row, ["sellPrice", "soldPrice", "exitPrice", "exit", "exitprice", "closeprice", "closingprice"]);
     if (!symbol || (!pnl && !entry && !exit)) {
       skipped += 1;
       return;
@@ -909,12 +929,12 @@ async function importCsv(file) {
         externalAssetId: catalogItem?.providerId || coin[symbol] || "",
         quantity: 1,
         averagePurchasePrice: fallbackPrice,
-        purchaseDate: csvDateField(row, ["openDate", "openTime", "openingTime", "date", "tradeDate", "opened", "time", "timestamp"]) || key(new Date()),
+        purchaseDate: csvDateField(row, ["boughtTimestamp", "buyTimestamp", "purchaseTimestamp", "boughtTime", "buyTime", "purchaseTime", "boughtDate", "buyDate", "openDate", "openTime", "openingTime", "entryDate", "entryTime", "date", "tradeDate", "opened", "timestamp"]) || key(new Date()),
       });
       state.assets.push(linkedAsset);
     }
-    const openDate = csvDateField(row, ["openDate", "openTime", "openingTime", "entryDate", "entryTime", "date", "tradeDate", "opened", "time", "timestamp"]) || key(new Date());
-    const closeDate = csvDateField(row, ["closeDate", "closeTime", "closingTime", "exitDate", "exitTime", "closedDate", "closedTime", "closed", "date", "tradeDate", "time", "timestamp"]) || openDate;
+    const openDate = csvDateField(row, ["boughtTimestamp", "buyTimestamp", "purchaseTimestamp", "boughtTime", "buyTime", "purchaseTime", "boughtDate", "buyDate", "openDate", "openTime", "openingTime", "entryDate", "entryTime", "date", "tradeDate", "opened", "timestamp"]) || key(new Date());
+    const closeDate = csvDateField(row, ["soldTimestamp", "sellTimestamp", "soldTime", "sellTime", "soldDate", "sellDate", "closeDate", "closeTime", "closingTime", "exitDate", "exitTime", "closedDate", "closedTime", "closed", "date", "tradeDate", "timestamp"]) || openDate;
     const hasPnl = pnl !== "";
     const hasExit = exit !== "";
     state.trades.push(normalizeTrade({
