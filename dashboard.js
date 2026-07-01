@@ -183,10 +183,14 @@ function savedArray(scopedKey, globalKey) {
 
 function focusCalendarOnLatestTrade() {
   const latest = state.trades
-    .map((trade) => parseDate(trade.closeDate || trade.openDate))
+    .map((trade) => parseDate(tradeCalendarDate(trade)))
     .filter(Boolean)
     .sort((a, b) => b - a)[0];
   if (latest) state.month = startMonth(latest);
+}
+
+function tradeCalendarDate(trade) {
+  return trade.closeDate || trade.openDate || key(new Date());
 }
 
 function session() {
@@ -207,12 +211,15 @@ function loadData() {
 }
 
 function normalizeAsset(asset) {
+  const symbol = String(asset.assetSymbol || "").toUpperCase();
+  const catalogItem = catalog.find((item) => item.symbol === symbol);
+  const assetType = catalogItem && (!asset.assetType || asset.assetType === "other") ? "cryptocurrency" : asset.assetType || (catalogItem ? "cryptocurrency" : "other");
   return {
     id: asset.id || id("asset"),
     assetName: asset.assetName || "",
-    assetSymbol: String(asset.assetSymbol || "").toUpperCase(),
-    externalAssetId: asset.externalAssetId || "",
-    assetType: asset.assetType || "cryptocurrency",
+    assetSymbol: symbol,
+    externalAssetId: asset.externalAssetId || catalogItem?.providerId || coin[symbol] || "",
+    assetType,
     quantity: number(asset.quantity),
     averagePurchasePrice: number(asset.averagePurchasePrice),
     purchaseDate: asset.purchaseDate || key(new Date()),
@@ -460,7 +467,7 @@ function renderCalendar(rows) {
     const date = addDays(month, index - firstOffset);
     const dateKey = key(date);
     const muted = date.getMonth() !== month.getMonth();
-    const trades = muted ? [] : rows.filter((trade) => trade.status === "closed" && (trade.closeDate || trade.openDate) === dateKey);
+    const trades = muted ? [] : rows.filter((trade) => trade.status === "closed" && tradeCalendarDate(trade) === dateKey);
     const net = trades.reduce((sum, trade) => sum + trade.net, 0);
     const button = document.createElement("button");
     const day = document.createElement("strong");
@@ -624,6 +631,13 @@ async function fetchCoinbase(ids) {
   return Object.fromEntries(entries.filter(Boolean));
 }
 
+function hasFreshPrices(ids) {
+  return ids.every((providerId) => {
+    const symbol = coinSymbol[providerId];
+    return state.prices[providerId]?.price || (symbol && state.prices[symbol]?.price);
+  });
+}
+
 async function refresh({ silent = false } = {}) {
   const ids = [...new Set(state.assets.filter((assetRow) => assetRow.assetType === "cryptocurrency").map((assetRow) => assetRow.externalAssetId || coin[assetRow.assetSymbol]).filter(Boolean))];
   if (!ids.length) {
@@ -633,8 +647,10 @@ async function refresh({ silent = false } = {}) {
   const cache = readJson(`${prefix()}:prices:USD`, {});
   if (silent && cache.updatedAt && Date.now() - new Date(cache.updatedAt) < 300000) {
     state.prices = cache.prices || {};
-    state.updated = cache.updatedAt;
-    return true;
+    if (hasFreshPrices(ids)) {
+      state.updated = cache.updatedAt;
+      return true;
+    }
   }
   el.refresh.disabled = true;
   try {
@@ -835,6 +851,13 @@ function field(row, names) {
 function normalizeCsvDate(value) {
   const raw = String(value || "").trim();
   if (!raw) return "";
+  if (/^\d+(\.\d+)?$/.test(raw)) {
+    const serial = Number(raw);
+    if (serial > 20000 && serial < 80000) {
+      const excelDate = new Date(Math.round((serial - 25569) * 86400 * 1000));
+      if (!Number.isNaN(excelDate.getTime())) return key(excelDate);
+    }
+  }
   const iso = parseDate(raw);
   if (iso) return key(iso);
   const parsed = new Date(raw);
@@ -846,6 +869,20 @@ function normalizeCsvDate(value) {
   const day = Number(parts[2]);
   const date = new Date(year, month - 1, day);
   return Number.isNaN(date.getTime()) ? "" : key(date);
+}
+
+function csvDateField(row, names) {
+  const explicit = normalizeCsvDate(field(row, names));
+  if (explicit) return explicit;
+  const wanted = names.map((name) => name.toLowerCase().replace(/[^a-z0-9]/g, ""));
+  for (const [header, value] of Object.entries(row)) {
+    const lower = header.toLowerCase();
+    const looksRelevant = wanted.some((name) => lower.includes(name)) || lower.includes("date") || lower.includes("time");
+    if (!looksRelevant) continue;
+    const parsed = normalizeCsvDate(value);
+    if (parsed) return parsed;
+  }
+  return "";
 }
 
 async function importCsv(file) {
@@ -872,12 +909,12 @@ async function importCsv(file) {
         externalAssetId: catalogItem?.providerId || coin[symbol] || "",
         quantity: 1,
         averagePurchasePrice: fallbackPrice,
-        purchaseDate: normalizeCsvDate(field(row, ["openDate", "date", "tradeDate", "opened", "time", "timestamp"])) || key(new Date()),
+        purchaseDate: csvDateField(row, ["openDate", "openTime", "openingTime", "date", "tradeDate", "opened", "time", "timestamp"]) || key(new Date()),
       });
       state.assets.push(linkedAsset);
     }
-    const openDate = normalizeCsvDate(field(row, ["openDate", "date", "tradeDate", "opened", "time", "timestamp"])) || key(new Date());
-    const closeDate = normalizeCsvDate(field(row, ["closeDate", "exitDate", "closed", "date", "tradeDate", "time", "timestamp"])) || openDate;
+    const openDate = csvDateField(row, ["openDate", "openTime", "openingTime", "entryDate", "entryTime", "date", "tradeDate", "opened", "time", "timestamp"]) || key(new Date());
+    const closeDate = csvDateField(row, ["closeDate", "closeTime", "closingTime", "exitDate", "exitTime", "closedDate", "closedTime", "closed", "date", "tradeDate", "time", "timestamp"]) || openDate;
     const hasPnl = pnl !== "";
     const hasExit = exit !== "";
     state.trades.push(normalizeTrade({

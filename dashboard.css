@@ -653,7 +653,7 @@
 }
 
 .trade-row {
-  grid-template-columns: minmax(0, 1fr) minmax(140px, auto) 34px;
+  grid-template-columns: minmax(0, 1fr) minmax(140px, auto) 108px;
 }
 
 .asset-identity,
@@ -714,6 +714,11 @@
 .row-actions button[data-action="delete"] {
   border-color: var(--dashboard-negative-border);
   color: #ffd5d9;
+}
+
+.trade-row .row-actions {
+  grid-template-columns: 1fr;
+  width: 100%;
 }
 
 
@@ -893,7 +898,7 @@
   }
 
   .trade-row {
-    grid-template-columns: minmax(0, 1fr) auto 34px;
+    grid-template-columns: minmax(0, 1fr) auto 96px;
   }
 
   .asset-identity,
@@ -972,7 +977,7 @@
   }
 
   .trade-row {
-    grid-template-columns: minmax(0, 1fr) auto 34px;
+    grid-template-columns: minmax(0, 1fr) auto 96px;
   }
 
   .trade-pnl-cell strong {
