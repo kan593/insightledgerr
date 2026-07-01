@@ -1,0 +1,22 @@
+﻿window.INSIGHT_CRYPTO_CATALOG = [
+  { symbol: "BTC", name: "Bitcoin", providerId: "bitcoin", icon: "img/coin-btc.png" },
+  { symbol: "ETH", name: "Ethereum", providerId: "ethereum", icon: "img/coin-eth.png" },
+  { symbol: "USDT", name: "Tether", providerId: "tether", icon: "img/coin-usdt.png" },
+  { symbol: "BNB", name: "BNB", providerId: "binancecoin", icon: "img/coin-bnb.png" },
+  { symbol: "SOL", name: "Solana", providerId: "solana", icon: "img/coin-sol.png" },
+  { symbol: "XRP", name: "XRP", providerId: "ripple", icon: "img/coin-xrp.png" },
+  { symbol: "USDC", name: "USD Coin", providerId: "usd-coin", icon: "img/coin-usdc.png" },
+  { symbol: "ADA", name: "Cardano", providerId: "cardano", icon: "img/coin-ada.png" },
+  { symbol: "DOGE", name: "Dogecoin", providerId: "dogecoin", icon: "img/coin-doge.png" },
+  { symbol: "AVAX", name: "Avalanche", providerId: "avalanche-2", icon: "" },
+  { symbol: "TRX", name: "TRON", providerId: "tron", icon: "" },
+  { symbol: "LINK", name: "Chainlink", providerId: "chainlink", icon: "" },
+  { symbol: "DOT", name: "Polkadot", providerId: "polkadot", icon: "" },
+  { symbol: "LTC", name: "Litecoin", providerId: "litecoin", icon: "" },
+  { symbol: "BCH", name: "Bitcoin Cash", providerId: "bitcoin-cash", icon: "" },
+  { symbol: "UNI", name: "Uniswap", providerId: "uniswap", icon: "" },
+  { symbol: "ATOM", name: "Cosmos", providerId: "cosmos", icon: "" },
+  { symbol: "XLM", name: "Stellar", providerId: "stellar", icon: "" },
+  { symbol: "NEAR", name: "NEAR Protocol", providerId: "near", icon: "" },
+  { symbol: "MATIC", name: "Polygon", providerId: "matic-network", icon: "" }
+];

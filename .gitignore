@@ -1,0 +1,10 @@
+.agents/
+.codex/
+.git/
+*.before-*
+*.backup
+*.dashboard-section-backup
+*.out.log
+*.err.log
+node_modules/
+.vercel/

@@ -1,0 +1,2677 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #05070d;
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.72);
+  --accent: #8da0e5;
+  --button: #8da0e5;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image: url("img/bg.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2.5rem 10rem 0 19rem;
+}
+
+.logo,
+.footer-logo,
+.hero-title,
+.feature-title {
+  font-family: "League Spartan", sans-serif;
+  font-weight: 700;
+}
+
+.logo {
+  color: var(--text);
+  font-size: 2rem;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.nav-right a {
+  font-family: "Inter", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+  background: linear-gradient(to right, #9c9d9e 50%, #ffffff 50%);
+  background-size: 200% 100%;
+  background-position: right center;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: background-position 0.35s ease-out;
+}
+
+.nav-right a:hover {
+  background-position: left center;
+}
+
+.btn-primary,
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.btn-primary {
+  padding: 0.75rem 1.5rem;
+  border-radius: 9px;
+  color: #ffffff !important;
+  font-size: 0.95rem;
+  background: linear-gradient(to right, #5569af 50%, #8da0e5 50%) !important;
+  background-size: 200% 100% !important;
+  background-position: right center !important;
+  -webkit-background-clip: unset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background-clip: unset !important;
+  transition: background-position 0.4s ease-out !important;
+}
+
+.btn-primary:hover {
+  background-position: left center !important;
+}
+
+.btn-outline {
+  padding: 0.85rem 2rem;
+  border-radius: 9px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  color: var(--text);
+  background: transparent;
+  font-size: 0.95rem;
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  transition: color 0.4s ease-out;
+}
+
+.btn-outline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  transform: translateX(-100%);
+  transition: transform 0.4s ease-out;
+  z-index: -1;
+}
+
+.btn-outline:hover::before {
+  transform: translateX(0);
+}
+
+.btn-outline:hover {
+  color: #1e2130;
+}
+
+.hero {
+  min-height: 444px;
+  padding: 77px 24px 0;
+  text-align: center;
+}
+
+.hero-title {
+  color: var(--text);
+  font-size: clamp(58px, 4.25vw, 78px);
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.hero-accent,
+.feature-accent {
+  color: var(--accent);
+}
+
+.hero-sub {
+  margin-top: 16px;
+  color: var(--text);
+  font-size: 29px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.hero-btns {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 42px;
+}
+
+.hero-btns .btn-primary {
+  padding: 0.85rem 2rem;
+}
+
+.cards-row {
+  width: calc(100vw - 150px);
+  margin: 0 auto 84px;
+  display: grid;
+  grid-template-columns: 478px 701px 478px;
+  gap: 66px;
+  align-items: end;
+}
+
+.card-asset,
+.card-performance,
+.card-pnl {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.feature-section {
+  width: calc(100vw - 158px);
+  min-height: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 53px;
+}
+
+.feature-left,
+.feature-right {
+  min-width: 0;
+}
+
+.feature-left img,
+.feature-right img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.feature-section:first-of-type .feature-left {
+  max-width: 919px;
+}
+
+.feature-section:first-of-type .feature-right {
+  max-width: 761px;
+  padding-top: 1px;
+}
+
+.feature-title {
+  color: var(--text);
+  font-size: clamp(58px, 3.64vw, 70px);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.feature-desc {
+  margin-top: 38px;
+  color: var(--text);
+  font-size: clamp(30px, 1.98vw, 38px);
+  font-weight: 700;
+  line-height: 1.32;
+}
+
+.feature-table {
+  margin-top: 31px;
+  max-width: 756px;
+}
+
+.feature-btn {
+  width: 239px;
+  margin-top: 48px;
+}
+
+.feature-section:nth-of-type(2) {
+  grid-template-columns: minmax(0, 1215px) minmax(0, 506px);
+  gap: 30px;
+  width: calc(100vw - 171px);
+}
+
+.feature-section:nth-of-type(2) .feature-left {
+  max-width: 1215px;
+}
+
+.feature-section:nth-of-type(2) .feature-right {
+  max-width: 506px;
+}
+
+.feature-section--reversed {
+  grid-template-columns: minmax(0, 542px) minmax(0, 1138px);
+  gap: 52px;
+  width: calc(100vw - 149px);
+}
+
+.feature-section--reversed .feature-left {
+  max-width: 542px;
+}
+
+.feature-section--reversed .feature-right {
+  max-width: 1138px;
+}
+
+.footer {
+  background: #000000;
+  display: grid;
+  grid-template-columns: minmax(0, 684px) minmax(0, 623px);
+  gap: 160px;
+  justify-content: center;
+  align-items: start;
+  padding: 103px 0 45px;
+}
+
+.footer-logo {
+  color: var(--text);
+  display: inline-block;
+  border-bottom: 2px solid var(--text);
+  font-size: 34px;
+  line-height: 0.94;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.footer-disclaimer {
+  margin-top: 22px;
+  color: #b8b8b8;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.34;
+  text-align: justify;
+}
+
+.footer-contact {
+  margin-top: 2px;
+  color: var(--text);
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+
+.footer-icons {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(6, 84px);
+  gap: 23px;
+}
+
+.footer-icon {
+  width: 84px;
+  height: 90px;
+  border-radius: 5px;
+  background: #2f2f2f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.footer-icon svg {
+  width: 51px;
+  height: 51px;
+}
+
+.footer-icon[aria-label="Twitter"] svg {
+  fill: #1da1f2;
+}
+
+.footer-icon--youtube svg {
+  fill: #ff0000;
+}
+
+.footer-icon--linkedin svg {
+  fill: #0a66c2;
+}
+
+.footer-icon--discord svg {
+  fill: #5865f2;
+}
+
+.footer-icon--facebook svg {
+  fill: #1877f2;
+}
+
+.footer-icon--instagram svg {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  border-radius: 12px;
+  padding: 3px;
+  fill: #ffffff;
+}
+
+.footer-divider {
+  height: 1px;
+  margin-top: 42px;
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(4, 6, 12, 0.72);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.auth-overlay.is-open,
+.auth-overlay:target {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.auth-modal {
+  position: relative;
+  width: min(520px, 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(118, 127, 136, 0.56), rgba(34, 37, 47, 0.88));
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.48);
+  padding: 42px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: #ffffff;
+}
+
+.auth-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.auth-kicker {
+  color: var(--accent);
+  font-family: "League Spartan", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.auth-title {
+  font-family: "League Spartan", sans-serif;
+  font-size: 48px;
+  line-height: 0.95;
+}
+
+.auth-copy {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 6px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.auth-tab {
+  height: 42px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.auth-tab.is-active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.auth-field input {
+  height: 56px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 18px;
+  outline: none;
+  padding: 0 16px;
+}
+
+.auth-field input:focus {
+  border-color: rgba(141, 160, 229, 0.9);
+  box-shadow: 0 0 0 3px rgba(141, 160, 229, 0.18);
+}
+
+.auth-submit {
+  height: 56px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(to right, #5569af 50%, #8da0e5 50%);
+  background-size: 200% 100%;
+  background-position: right center;
+  color: #ffffff;
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  transition: background-position 0.4s ease-out;
+}
+
+.auth-submit:hover {
+  background-position: left center;
+}
+
+.auth-submit:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.auth-message {
+  min-height: 20px;
+  color: #ffb4b4;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.auth-message[data-type="success"] {
+  color: #5cc28c;
+}
+
+.auth-message[data-type="neutral"] {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.auth-switch {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.auth-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+}
+
+body.auth-open {
+  overflow: hidden;
+}
+
+.nav-active {
+  background-position: left center !important;
+}
+
+.dashboard-page {
+  min-height: 100vh;
+}
+
+.dashboard-nav {
+  padding-bottom: 0;
+}
+
+.dashboard-logout {
+  border: 0;
+  cursor: pointer;
+}
+
+.dashboard-main {
+  width: calc(100vw - 48px);
+  margin: 0 auto;
+  padding: 92px 0 96px;
+}
+
+.dashboard-hero {
+  text-align: center;
+}
+
+.dashboard-hero-compact {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  text-align: left;
+}
+
+.dashboard-kicker {
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.dashboard-hero h1 {
+  margin-top: 16px;
+  font-family: "League Spartan", sans-serif;
+  font-size: clamp(58px, 5vw, 92px);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.dashboard-hero h1 span {
+  color: var(--accent);
+}
+
+.dashboard-email {
+  margin-top: 18px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.dashboard-hero-compact .dashboard-email {
+  margin-top: 0;
+  text-align: right;
+}
+
+.dashboard-grid {
+  margin-top: 72px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.dashboard-panel {
+  min-height: 256px;
+  border: 1px solid rgba(141, 160, 229, 0.3);
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, rgba(131, 141, 153, 0.24), rgba(17, 20, 29, 0.88)),
+    rgba(18, 21, 31, 0.82);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
+  padding: 30px;
+  overflow: hidden;
+}
+
+.dashboard-panel-wide {
+  grid-column: span 2;
+}
+
+.dashboard-label {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.dashboard-panel h2 {
+  margin-top: 10px;
+  color: #ffffff;
+  font-family: "League Spartan", sans-serif;
+  font-size: 48px;
+  line-height: 0.95;
+}
+
+.dashboard-note {
+  margin-top: 20px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.dashboard-panel img {
+  display: block;
+  width: 100%;
+  margin-top: 24px;
+  border-radius: 12px;
+  opacity: 0.9;
+}
+
+.app-dashboard {
+  margin-top: 42px;
+}
+
+.dashboard-card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(500px, 0.88fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.dashboard-card-grid-assets .dashboard-image-panel-large {
+  grid-row: span 2;
+}
+
+.dashboard-image-panel,
+.dashboard-feed-panel,
+.dashboard-log-panel {
+  min-width: 0;
+}
+
+.dashboard-image-panel img {
+  width: 100%;
+  display: block;
+  margin-top: 18px;
+  border-radius: 14px;
+  filter: drop-shadow(0 24px 52px rgba(0, 0, 0, 0.32));
+}
+
+.dashboard-image-panel,
+.dashboard-feed-panel,
+.dashboard-log-panel {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025)),
+    rgba(8, 11, 18, 0.74);
+  padding: 22px;
+}
+
+.dashboard-card-grid-assets .dashboard-image-panel-large img {
+  max-height: 690px;
+  object-fit: contain;
+}
+
+.dashboard-tool-bar {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dashboard-tool-bar span {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.dashboard-upload-button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: #8da0e5;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 0 16px;
+}
+
+.dashboard-upload-button input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.performance-layout {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(230px, 0.9fr) minmax(280px, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.radar-card,
+.metric-card {
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.radar-card {
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 22px;
+}
+
+.radar-chart {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  display: block;
+}
+
+.radar-chart line,
+.radar-grid {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.34);
+  stroke-width: 1;
+}
+
+.radar-grid-mid {
+  stroke-opacity: 0.72;
+}
+
+.radar-grid-low {
+  stroke-opacity: 0.5;
+}
+
+.radar-value {
+  fill: rgba(141, 160, 229, 0.52);
+  stroke: #8da0e5;
+  stroke-width: 2;
+}
+
+.metric-stack {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.metric-card {
+  min-height: 128px;
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-card-wide {
+  grid-column: 1 / -1;
+}
+
+.metric-card span {
+  color: rgba(255, 255, 255, 0.6);
+  display: block;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.metric-card strong {
+  display: block;
+  margin-top: 18px;
+  color: #ffffff;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.metric-card:not(.metric-card-wide) strong {
+  max-width: calc(100% - 86px);
+}
+
+#winRateMetric {
+  font-size: 30px;
+}
+
+#netPnlMetric.positive,
+#assetDayChange.positive {
+  color: #43d483;
+}
+
+#netPnlMetric.negative,
+#assetDayChange.negative {
+  color: #ff646c;
+}
+
+.mini-gauge,
+.ring-gauge {
+  position: absolute;
+  right: 16px;
+  top: 52px;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: conic-gradient(#43d483 0deg, #ff646c 0deg);
+}
+
+.mini-gauge::after,
+.ring-gauge::after {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border-radius: 50%;
+  background: #33373f;
+}
+
+.ring-gauge {
+  top: 32px;
+}
+
+.win-loss-bar {
+  height: 16px;
+  margin-top: 24px;
+  border-radius: 999px;
+  background: #ff5963;
+  overflow: hidden;
+}
+
+.win-loss-bar span {
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  background: #43d483;
+}
+
+.score-meter {
+  margin-top: 22px;
+}
+
+.score-meter-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.score-meter-top strong {
+  color: #f3b64c;
+  font-size: 20px;
+}
+
+.score-track {
+  height: 13px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.score-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7357ff, #ff7b61 36%, #f3c744 58%, #9bd91f 78%, #2f8f55);
+}
+
+.score-labels {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 11px;
+}
+
+.score-labels span:not(:first-child) {
+  text-align: right;
+}
+
+.pnl-calendar-weekdays,
+.pnl-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.pnl-calendar-weekdays {
+  margin-top: 26px;
+}
+
+.pnl-calendar-weekdays span {
+  min-height: 32px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pnl-calendar-grid {
+  margin-top: 6px;
+}
+
+.pnl-day {
+  min-height: 72px;
+  border: 0;
+  border-radius: 4px;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  padding: 8px;
+}
+
+.pnl-day strong,
+.pnl-day small {
+  display: block;
+}
+
+.pnl-day strong {
+  font-size: 15px;
+}
+
+.pnl-day small {
+  margin-top: 3px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 10px;
+}
+
+.pnl-day-win {
+  background: rgba(54, 148, 97, 0.86);
+}
+
+.pnl-day-loss {
+  background: rgba(214, 97, 104, 0.9);
+}
+
+.pnl-day-flat {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.asset-allocation-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.allocation-donut {
+  width: min(420px, 100%);
+  aspect-ratio: 1;
+  margin: 42px auto 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(#8da0e5 0deg, #aeeecf 0deg);
+  position: relative;
+}
+
+.allocation-donut::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: inherit;
+  background: #2f333b;
+}
+
+.allocation-donut div {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 22px);
+  aspect-ratio: 1;
+  border-radius: inherit;
+  background: #343840;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  text-align: center;
+}
+
+.allocation-donut strong {
+  color: #ffffff;
+  font-size: 24px;
+}
+
+.allocation-donut span {
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.allocation-stats {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.allocation-stats div {
+  min-height: 64px;
+  display: grid;
+  align-content: center;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 10px;
+  text-align: center;
+}
+
+.allocation-stats span {
+  color: rgba(255, 255, 255, 0.54);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.allocation-stats strong {
+  margin-top: 5px;
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.asset-row img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 3px;
+  object-fit: contain;
+}
+
+.asset-row .asset-change {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  text-align: right;
+}
+
+.pricing-page {
+  min-height: 100vh;
+}
+
+.pricing-main {
+  width: min(1220px, calc(100vw - 64px));
+  margin: 0 auto;
+  padding: 82px 0 90px;
+}
+
+.pricing-hero {
+  text-align: center;
+}
+
+.pricing-hero h1 {
+  color: #ffffff;
+  font-family: "League Spartan", sans-serif;
+  font-size: clamp(60px, 4.9vw, 94px);
+  font-weight: 700;
+  line-height: 0.96;
+}
+
+.pricing-hero h1 span,
+.price-card-featured h2 {
+  color: var(--accent);
+}
+
+.pricing-hero h1 span {
+  background: linear-gradient(90deg, #7357ff 10%, #8da0e5 48%, #ff458f 92%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.pricing-hero p {
+  width: min(820px, 100%);
+  margin: 35px auto 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.billing-toggle {
+  position: relative;
+  width: 370px;
+  max-width: 100%;
+  height: 67px;
+  margin: 59px auto 0;
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.billing-glider {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: calc((100% - 10px) / 2);
+  height: calc(100% - 10px);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.45), transparent 31%),
+    linear-gradient(135deg, #c5ceff 0%, #8da0e5 58%, #758bd6 100%);
+  box-shadow: 0 10px 26px rgba(141, 160, 229, 0.34);
+  transform: translateX(0);
+  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.46s ease, filter 0.46s ease;
+}
+
+.billing-toggle.is-yearly .billing-glider {
+  transform: translateX(100%);
+}
+
+.billing-toggle button {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  transition: color 0.28s ease, transform 0.28s ease;
+}
+
+.billing-toggle .is-active {
+  color: #060814;
+  transform: translateY(-1px);
+}
+
+.pricing-cards {
+  margin-top: 86px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 28px;
+}
+
+.price-card {
+  min-height: 650px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  background:
+    linear-gradient(145deg, rgba(113, 122, 132, 0.28), rgba(22, 25, 34, 0.74)),
+    rgba(12, 15, 24, 0.82);
+  box-shadow: 0 24px 78px rgba(0, 0, 0, 0.28);
+  padding: 50px 31px 42px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.price-card-featured {
+  border-color: rgba(141, 160, 229, 0.72);
+  background:
+    linear-gradient(145deg, rgba(131, 141, 153, 0.38), rgba(35, 39, 49, 0.82)),
+    rgba(18, 21, 31, 0.86);
+  transform: none;
+  box-shadow: 0 28px 88px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(141, 160, 229, 0.08) inset;
+}
+
+.price-card-top {
+  text-align: center;
+}
+
+.price-card h2 {
+  font-family: "League Spartan", sans-serif;
+  font-size: 38px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.price-card p {
+  margin-top: 21px;
+  font-size: 23px;
+  line-height: 1.25;
+}
+
+.price {
+  margin-top: 23px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 9px;
+  font-family: "Inter", sans-serif;
+}
+
+.price span,
+.price small {
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.price {
+  font-size: 58px;
+  font-weight: 700;
+}
+
+.price strong {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.plan-button {
+  width: 100%;
+  height: 67px;
+  margin-top: 48px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.plan-button-outline {
+  border: 1px solid rgba(141, 160, 229, 0.9);
+  background: transparent;
+  color: #ffffff;
+}
+
+.plan-button-filled {
+  background: linear-gradient(to right, #5569af 50%, #8da0e5 50%);
+  background-size: 200% 100%;
+  background-position: right center;
+  color: #ffffff;
+  transition: background-position 0.4s ease-out;
+}
+
+.plan-button-filled:hover {
+  background-position: left center;
+}
+
+.plan-features {
+  width: 100%;
+  margin-top: 31px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  list-style: none;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.plan-features li {
+  position: relative;
+  padding-left: 48px;
+}
+
+.plan-features li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  background: url("img/tick.png") center / contain no-repeat;
+}
+
+.plan-features .disabled {
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.plan-features .disabled::before {
+  content: "×";
+  background: none;
+  color: rgba(255, 255, 255, 0.38);
+  font-size: 34px;
+  line-height: 1;
+  top: -3px;
+}
+
+.comparison-section {
+  margin-top: 118px;
+  padding-bottom: 90px;
+}
+
+.comparison-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.75fr) minmax(260px, 0.75fr);
+  gap: 28px;
+  align-items: center;
+  padding: 34px max(32px, calc((100vw - 1220px) / 2)) 28px;
+  background: linear-gradient(180deg, rgba(42, 47, 57, 0.96), rgba(22, 25, 34, 0.92));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(14px);
+}
+
+.comparison-title-block h2,
+.comparison-category {
+  font-family: "League Spartan", sans-serif;
+  font-size: 42px;
+  line-height: 1;
+  background: linear-gradient(90deg, #7357ff 0%, #8da0e5 45%, #ff458f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.comparison-toggle {
+  margin: 34px 0 0;
+}
+
+.comparison-plan {
+  min-height: 166px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 22px;
+  text-align: center;
+}
+
+.comparison-plan-featured {
+  border-color: rgba(141, 160, 229, 0.66);
+  background: rgba(141, 160, 229, 0.1);
+}
+
+.comparison-plan h3 {
+  font-family: "League Spartan", sans-serif;
+  font-size: 30px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.comparison-price {
+  margin-top: 7px;
+  font-size: 48px;
+}
+
+.comparison-price span,
+.comparison-price small {
+  font-size: 18px;
+}
+
+.comparison-plan .plan-button {
+  height: 48px;
+  margin-top: 14px;
+  border-radius: 10px;
+  font-size: 17px;
+}
+
+.comparison-table {
+  display: grid;
+  gap: 16px;
+  padding-top: 38px;
+}
+
+.comparison-category {
+  margin: 20px 0 4px;
+}
+
+.comparison-row {
+  min-height: 118px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.75fr) minmax(260px, 0.75fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.comparison-row > div:first-child {
+  padding: 24px 0;
+}
+
+.comparison-row h4 {
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1.15;
+}
+
+.comparison-row p {
+  width: min(610px, 100%);
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.comparison-cell {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.055);
+  color: #dce3ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.comparison-row .comparison-cell:last-child {
+  border-color: rgba(141, 160, 229, 0.5);
+  background: rgba(141, 160, 229, 0.09);
+}
+
+.feature-check {
+  width: 28px;
+  height: 28px;
+  background: url("img/tick.png") center / contain no-repeat;
+}
+
+.muted-value {
+  color: rgba(255, 255, 255, 0.36);
+}
+
+.how-main {
+  width: min(1220px, calc(100vw - 64px));
+  margin: 0 auto;
+  padding: 86px 0 96px;
+}
+
+.how-hero {
+  min-height: 760px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 64px;
+  align-items: center;
+}
+
+.how-kicker {
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.how-hero h1,
+.section-heading h2,
+.how-panel-copy h2 {
+  margin-top: 18px;
+  color: #ffffff;
+  font-family: "League Spartan", sans-serif;
+  font-size: clamp(54px, 4.3vw, 82px);
+  line-height: 0.98;
+}
+
+.how-copy,
+.how-panel-copy p {
+  margin-top: 25px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.how-actions {
+  margin-top: 34px;
+  display: flex;
+  gap: 18px;
+}
+
+.how-hero-stack {
+  position: relative;
+  min-height: 570px;
+}
+
+.how-card {
+  position: absolute;
+  display: block;
+  height: auto;
+  filter: drop-shadow(0 34px 60px rgba(0, 0, 0, 0.34));
+}
+
+.how-card-asset {
+  width: 58%;
+  left: 0;
+  top: 58px;
+}
+
+.how-card-pnl {
+  width: 54%;
+  right: 0;
+  bottom: 20px;
+}
+
+.workflow-section {
+  padding: 80px 0;
+}
+
+.section-heading {
+  text-align: center;
+}
+
+.section-heading h2 {
+  font-size: clamp(50px, 3.9vw, 74px);
+}
+
+.workflow-grid {
+  margin-top: 58px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.workflow-card,
+.how-panel-section,
+.signal-card {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, rgba(113, 122, 132, 0.25), rgba(22, 25, 34, 0.72)),
+    rgba(12, 15, 24, 0.82);
+  box-shadow: 0 24px 78px rgba(0, 0, 0, 0.26);
+}
+
+.workflow-card {
+  min-height: 300px;
+  padding: 28px;
+}
+
+.workflow-card span {
+  color: var(--accent);
+  font-family: "League Spartan", sans-serif;
+  font-size: 42px;
+}
+
+.workflow-card h3,
+.signal-card h3 {
+  margin-top: 24px;
+  color: #ffffff;
+  font-family: "League Spartan", sans-serif;
+  font-size: 31px;
+  line-height: 1;
+}
+
+.workflow-card p,
+.signal-card p,
+.how-list {
+  margin-top: 18px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.how-panel-section {
+  margin-top: 72px;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
+  gap: 38px;
+  align-items: center;
+}
+
+.how-panel-copy h2 {
+  font-size: clamp(46px, 3.5vw, 66px);
+}
+
+.how-list {
+  padding-left: 22px;
+}
+
+.how-list li + li {
+  margin-top: 12px;
+}
+
+.how-panel-media img {
+  width: 100%;
+  display: block;
+}
+
+.signal-section {
+  margin-top: 86px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.signal-card {
+  min-height: 220px;
+  padding: 34px;
+}
+
+.signal-card-active {
+  border-color: rgba(141, 160, 229, 0.68);
+  background:
+    linear-gradient(145deg, rgba(131, 141, 153, 0.34), rgba(35, 39, 49, 0.8)),
+    rgba(18, 21, 31, 0.86);
+}
+
+.signal-divider {
+  color: var(--accent);
+  font-family: "League Spartan", sans-serif;
+  font-size: 66px;
+  text-align: center;
+}
+
+.features-main {
+  width: min(1240px, calc(100vw - 64px));
+  margin: 0 auto;
+  padding: 92px 0 98px;
+}
+
+.features-hero {
+  min-height: 360px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.features-hero h1 {
+  width: min(980px, 100%);
+  margin-top: 18px;
+  color: #ffffff;
+  font-family: "League Spartan", sans-serif;
+  font-size: clamp(58px, 4.8vw, 92px);
+  line-height: 0.96;
+}
+
+.features-hero p:last-child {
+  width: min(760px, 100%);
+  margin-top: 24px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.dashboard-preview {
+  margin-top: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  background:
+    linear-gradient(145deg, rgba(75, 82, 92, 0.26), rgba(10, 13, 20, 0.92)),
+    rgba(7, 10, 17, 0.94);
+  box-shadow: 0 34px 95px rgba(0, 0, 0, 0.36);
+  padding: 28px;
+  overflow: hidden;
+}
+
+.dashboard-preview-top {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.dashboard-preview-top h2 {
+  width: min(650px, 100%);
+  margin-top: 12px;
+  color: #ffffff;
+  font-family: "League Spartan", sans-serif;
+  font-size: clamp(42px, 3.2vw, 62px);
+  line-height: 0.98;
+}
+
+.dashboard-switch {
+  min-width: 288px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid rgba(141, 160, 229, 0.26);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.dashboard-switch-button {
+  height: 46px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.dashboard-switch-button.is-active {
+  background: linear-gradient(135deg, #8da0e5, #5d74c9);
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(93, 116, 201, 0.28);
+}
+
+.dashboard-tab-panel {
+  margin-top: 24px;
+}
+
+.trade-command-grid,
+.asset-command-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.82fr);
+  gap: 16px;
+}
+
+.trade-summary-panel,
+.trade-calendar-panel,
+.asset-wallet-panel,
+.asset-log-panel,
+.asset-list-panel {
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025)),
+    rgba(8, 11, 18, 0.74);
+  padding: 22px;
+}
+
+.trade-summary-panel,
+.asset-wallet-panel {
+  grid-row: span 2;
+}
+
+.preview-panel-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.preview-label {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.preview-panel-heading h3 {
+  margin-top: 7px;
+  color: #ffffff;
+  font-family: "League Spartan", sans-serif;
+  font-size: 36px;
+  line-height: 0.98;
+}
+
+.preview-pill {
+  min-height: 30px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.preview-pill-green {
+  background: rgba(55, 201, 119, 0.16);
+  color: #58e18e;
+}
+
+.preview-pill-blue {
+  background: rgba(141, 160, 229, 0.16);
+  color: #b8c4ff;
+}
+
+.trade-metrics {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.trade-metrics div {
+  min-height: 82px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 14px;
+}
+
+.trade-metrics span,
+.trade-row small,
+.asset-row small,
+.asset-log-form label {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.trade-metrics strong {
+  display: block;
+  margin-top: 8px;
+  color: #ffffff;
+  font-size: 20px;
+}
+
+.trade-equity-chart {
+  height: 260px;
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+  padding: 20px;
+  border-radius: 14px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px) 0 0 / 100% 25%,
+    rgba(0, 0, 0, 0.2);
+}
+
+.trade-equity-chart span {
+  display: block;
+  min-height: 34px;
+  border-radius: 7px 7px 2px 2px;
+  background: linear-gradient(180deg, #43e07f, #159451);
+}
+
+.trade-equity-chart .bar-loss {
+  background: linear-gradient(180deg, #ff6868, #c72f37);
+}
+
+.calendar-grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.calendar-grid span {
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.calendar-grid button {
+  height: 48px;
+  border: 0;
+  border-radius: 8px;
+  color: #ffffff;
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.day-win {
+  background: rgba(45, 191, 105, 0.72);
+}
+
+.day-loss {
+  background: rgba(232, 67, 74, 0.74);
+}
+
+.day-flat {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.58) !important;
+}
+
+.trade-list,
+.asset-list {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.trade-row,
+.asset-row {
+  min-height: 58px;
+  display: grid;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.055);
+  padding: 11px 13px;
+}
+
+.trade-row {
+  grid-template-columns: minmax(96px, 1fr) minmax(100px, 1fr) auto;
+}
+
+.trade-row span,
+.asset-row strong {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.asset-row small {
+  display: block;
+  margin-top: 4px;
+}
+
+.trade-row strong,
+.asset-row em {
+  justify-self: end;
+  font-size: 14px;
+  font-style: normal;
+}
+
+.positive {
+  color: #43e07f;
+}
+
+.negative {
+  color: #ff6868;
+}
+
+.asset-orbit {
+  min-height: 366px;
+  margin-top: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at center, rgba(255, 183, 77, 0.22) 0 18%, transparent 19%),
+    conic-gradient(from 20deg, #f0a33a 0 34%, #677bf4 34% 61%, #23c46d 61% 82%, #d95c7a 82% 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.asset-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border-radius: 14px;
+  background: rgba(7, 10, 17, 0.82);
+}
+
+.asset-ring {
+  position: relative;
+  z-index: 1;
+  width: 168px;
+  height: 168px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f2b04c, #8f5d20);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.36);
+}
+
+.asset-ring span {
+  color: #ffffff;
+  font-family: "League Spartan", sans-serif;
+  font-size: 54px;
+}
+
+.asset-sparkline {
+  position: absolute;
+  z-index: 1;
+  left: 28px;
+  right: 28px;
+  bottom: 30px;
+  height: 56px;
+  border-radius: 10px;
+  background:
+    linear-gradient(145deg, rgba(47, 217, 121, 0.34), rgba(47, 217, 121, 0.03)),
+    linear-gradient(120deg, transparent 0 14%, #4ee489 14% 16%, transparent 16% 33%, #4ee489 33% 35%, transparent 35% 52%, #4ee489 52% 54%, transparent 54% 72%, #4ee489 72% 74%, transparent 74%);
+}
+
+.asset-log-form {
+  margin-top: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.asset-log-form label {
+  display: grid;
+  gap: 8px;
+}
+
+.asset-log-form input {
+  width: 100%;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.075);
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  outline: none;
+  padding: 0 12px;
+}
+
+.asset-log-form button {
+  height: 46px;
+  border: 0;
+  border-radius: 9px;
+  background: #8da0e5;
+  color: #ffffff;
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.asset-row {
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+}
+
+.asset-token {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #ffffff;
+  font-family: "League Spartan", sans-serif;
+  font-size: 22px;
+}
+
+.token-btc {
+  background: #f0a33a;
+}
+
+.token-eth {
+  background: #677bf4;
+}
+
+.token-sol {
+  background: #23c46d;
+}
+
+.token-cash {
+  background: #d95c7a;
+}
+
+.feature-hub {
+  margin-top: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  background:
+    linear-gradient(145deg, rgba(113, 122, 132, 0.24), rgba(22, 25, 34, 0.8)),
+    rgba(12, 15, 24, 0.88);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.34);
+  padding: 26px;
+}
+
+.feature-hub-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr) minmax(260px, 0.8fr);
+  grid-auto-rows: minmax(210px, auto);
+  gap: 20px;
+}
+
+.hub-card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.055);
+  padding: 25px;
+  overflow: hidden;
+}
+
+.hub-card-large {
+  grid-row: span 2;
+  min-height: 468px;
+}
+
+.hub-icon {
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(141, 160, 229, 0.42);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-family: "League Spartan", sans-serif;
+  font-size: 24px;
+}
+
+.hub-card h2,
+.hub-card h3,
+.showcase-copy h2,
+.feature-strip h3 {
+  margin-top: 18px;
+  color: #ffffff;
+  font-family: "League Spartan", sans-serif;
+  line-height: 1;
+}
+
+.hub-card h2 {
+  font-size: 44px;
+}
+
+.hub-card h3 {
+  font-size: 31px;
+}
+
+.hub-card p,
+.showcase-copy p,
+.feature-strip p {
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.hub-card-large img {
+  width: 88%;
+  margin: 26px auto 0;
+  display: block;
+}
+
+.feature-showcase {
+  margin-top: 94px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  gap: 54px;
+  align-items: center;
+}
+
+.feature-showcase-reverse {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+}
+
+.feature-showcase-reverse .showcase-copy {
+  order: 2;
+}
+
+.feature-showcase img {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 28px 62px rgba(0, 0, 0, 0.32));
+}
+
+.showcase-copy h2 {
+  font-size: clamp(48px, 3.6vw, 68px);
+}
+
+.showcase-copy p {
+  margin-top: 24px;
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+.feature-strip {
+  margin-top: 96px;
+  border: 1px solid rgba(141, 160, 229, 0.45);
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, rgba(131, 141, 153, 0.28), rgba(35, 39, 49, 0.78)),
+    rgba(18, 21, 31, 0.86);
+  padding: 34px 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.feature-strip h3 {
+  margin-top: 0;
+  font-size: 42px;
+}
+
+@media (max-width: 1500px) {
+  .cards-row,
+  .feature-section,
+  .feature-section:nth-of-type(2),
+  .feature-section--reversed {
+    width: min(1180px, calc(100vw - 48px));
+  }
+
+  .cards-row {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .card-asset,
+  .card-performance,
+  .card-pnl {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .feature-section,
+  .feature-section:nth-of-type(2),
+  .feature-section--reversed {
+    min-height: auto;
+    padding: 90px 0;
+    grid-template-columns: 1fr;
+  }
+
+  .feature-section:first-of-type .feature-left,
+  .feature-section:first-of-type .feature-right,
+  .feature-section:nth-of-type(2) .feature-left,
+  .feature-section:nth-of-type(2) .feature-right,
+  .feature-section--reversed .feature-left,
+  .feature-section--reversed .feature-right {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .footer {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 64px;
+    padding: 80px 48px 45px;
+  }
+
+  .footer-left,
+  .footer-right {
+    max-width: 684px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .footer-icons {
+    justify-content: center;
+  }
+
+  .pricing-cards {
+    gap: 24px;
+  }
+
+  .price-card-featured {
+    transform: none;
+  }
+
+  .comparison-header,
+  .comparison-row {
+    grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr) minmax(220px, 0.8fr);
+    gap: 18px;
+  }
+
+  .workflow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .feature-hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  body {
+    background-size: cover;
+  }
+
+  .navbar {
+    padding: 1.5rem 1rem 0;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .logo {
+    font-size: 28px;
+  }
+
+  .nav-right {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 18px;
+  }
+
+  .nav-right a {
+    font-size: 17px;
+  }
+
+  .navbar .btn-primary {
+    padding: 0.7rem 1rem;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 84px;
+    padding-bottom: 56px;
+  }
+
+  .hero-title {
+    font-size: 46px;
+  }
+
+  .hero-sub {
+    font-size: 20px;
+  }
+
+  .hero-btns {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .btn-primary,
+  .btn-outline {
+    font-size: 19px;
+  }
+
+  .feature-title {
+    font-size: 45px;
+  }
+
+  .feature-desc {
+    margin-top: 24px;
+    font-size: 24px;
+  }
+
+  .footer {
+    padding-inline: 24px;
+  }
+
+  .footer-disclaimer {
+    font-size: 19px;
+    text-align: left;
+  }
+
+  .footer-icons {
+    grid-template-columns: repeat(3, 84px);
+  }
+
+  .auth-modal {
+    padding: 32px 22px;
+  }
+
+  .auth-title {
+    font-size: 40px;
+  }
+
+  .dashboard-main {
+    width: calc(100vw - 32px);
+    padding-top: 74px;
+  }
+
+  .dashboard-hero h1 {
+    font-size: 48px;
+  }
+
+  .dashboard-hero-compact {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-hero-compact .dashboard-email {
+    text-align: left;
+  }
+
+  .dashboard-email {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .dashboard-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-image-panel-large {
+    grid-row: auto;
+  }
+
+  .dashboard-tool-bar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .performance-layout,
+  .metric-stack {
+    grid-template-columns: 1fr;
+  }
+
+  .radar-card {
+    min-height: auto;
+  }
+
+  .metric-card-wide {
+    grid-column: auto;
+  }
+
+  .metric-card span {
+    font-size: 18px;
+  }
+
+  .metric-card strong {
+    font-size: 30px;
+  }
+
+  .pnl-calendar-weekdays span {
+    min-height: 28px;
+    font-size: 9px;
+  }
+
+  .pnl-day {
+    min-height: 58px;
+    padding: 6px 4px;
+  }
+
+  .pnl-day strong {
+    font-size: 12px;
+  }
+
+  .allocation-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-panel,
+  .dashboard-panel-wide {
+    grid-column: auto;
+  }
+
+  .dashboard-panel h2 {
+    font-size: 38px;
+  }
+
+  .pricing-main {
+    width: calc(100vw - 32px);
+    padding-top: 76px;
+  }
+
+  .pricing-hero h1 {
+    font-size: 48px;
+  }
+
+  .pricing-hero p {
+    font-size: 20px;
+  }
+
+  .billing-toggle {
+    margin-top: 38px;
+  }
+
+  .pricing-cards {
+    margin-top: 54px;
+    grid-template-columns: 1fr;
+  }
+
+  .price-card {
+    min-height: auto;
+    padding: 40px 24px 36px;
+  }
+
+  .comparison-section {
+    margin-top: 72px;
+    overflow-x: auto;
+    padding-bottom: 64px;
+  }
+
+  .comparison-header,
+  .comparison-row {
+    min-width: 860px;
+    grid-template-columns: 1.2fr 220px 220px;
+  }
+
+  .comparison-header {
+    top: 0;
+  }
+
+  .comparison-title-block h2,
+  .comparison-category {
+    font-size: 34px;
+  }
+
+  .comparison-row h4 {
+    font-size: 21px;
+  }
+
+  .comparison-row p {
+    font-size: 16px;
+  }
+
+  .how-main {
+    width: calc(100vw - 32px);
+    padding-top: 70px;
+  }
+
+  .how-hero,
+  .how-panel-section,
+  .signal-section {
+    grid-template-columns: 1fr;
+  }
+
+  .how-hero {
+    min-height: auto;
+  }
+
+  .how-hero h1 {
+    font-size: 48px;
+  }
+
+  .how-copy,
+  .how-panel-copy p {
+    font-size: 20px;
+  }
+
+  .how-actions {
+    flex-direction: column;
+  }
+
+  .how-hero-stack {
+    min-height: 430px;
+  }
+
+  .workflow-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .signal-divider {
+    transform: rotate(90deg);
+  }
+
+  .features-main {
+    width: calc(100vw - 32px);
+    padding-top: 70px;
+  }
+
+  .features-hero h1 {
+    font-size: 48px;
+  }
+
+  .features-hero p:last-child,
+  .showcase-copy p {
+    font-size: 20px;
+  }
+
+  .feature-hub {
+    padding: 16px;
+  }
+
+  .dashboard-preview {
+    padding: 16px;
+  }
+
+  .dashboard-preview-top {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .dashboard-switch {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .preview-panel-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .preview-pill {
+    width: max-content;
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .trade-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .trade-equity-chart {
+    height: 220px;
+    gap: 8px;
+    padding: 14px;
+  }
+
+  .calendar-grid {
+    gap: 6px;
+  }
+
+  .calendar-grid button {
+    height: 44px;
+    font-size: 11px;
+  }
+
+  .trade-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .trade-row small {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .asset-orbit {
+    min-height: 290px;
+  }
+
+  .asset-row {
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+
+  .asset-row em {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .feature-hub-grid,
+  .feature-showcase,
+  .feature-showcase-reverse {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-card-large {
+    min-height: auto;
+  }
+
+  .feature-showcase-reverse .showcase-copy {
+    order: 0;
+  }
+
+  .feature-strip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

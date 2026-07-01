@@ -1,0 +1,248 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Insight Ledger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=League+Spartan:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body class="dashboard-page">
+  <nav class="navbar dashboard-nav">
+    <a class="logo" href="index.html">Insight Ledger</a>
+    <div class="nav-right">
+      <a href="features.html">Features</a>
+      <a href="howitworks.html">How It Works</a>
+      <a href="pricing.html">Pricing</a>
+      <button class="btn-primary dashboard-logout" id="logoutButton" type="button">Log Out</button>
+    </div>
+  </nav>
+
+  <main class="dashboard-main">
+    <section class="dashboard-hero dashboard-hero-compact">
+      <div>
+        <p class="dashboard-kicker" id="dashboardStatus">Loading dashboard.</p>
+        <h1>Insight<br /><span>Dashboard.</span></h1>
+      </div>
+      <p class="dashboard-email" id="dashboardEmail">account@insightledger.local</p>
+    </section>
+
+    <section class="dashboard-preview app-dashboard" aria-label="Dashboard workspace">
+      <div class="dashboard-preview-top">
+        <div>
+          <p class="how-kicker">WORKSPACE</p>
+          <h2>Review assets, trades, and performance.</h2>
+        </div>
+        <div class="dashboard-switch" role="tablist" aria-label="Dashboard view">
+          <button class="dashboard-switch-button is-active" type="button" role="tab" aria-selected="true" aria-controls="overviewPreview" data-dashboard-tab="overview">Overview</button>
+          <button class="dashboard-switch-button" type="button" role="tab" aria-selected="false" aria-controls="tradesPreview" data-dashboard-tab="trades">Trades</button>
+          <button class="dashboard-switch-button" type="button" role="tab" aria-selected="false" aria-controls="assetsPreview" data-dashboard-tab="assets">Assets</button>
+        </div>
+      </div>
+
+      <div class="dashboard-alert" id="dashboardAlert" role="status" aria-live="polite" hidden></div>
+
+      <div class="dashboard-tab-panel is-active" id="overviewPreview" role="tabpanel">
+        <section class="portfolio-overview" aria-labelledby="portfolioOverviewTitle">
+          <div class="portfolio-heading">
+            <div>
+              <span class="preview-label">Portfolio</span>
+              <h3 id="portfolioOverviewTitle">Portfolio overview</h3>
+            </div>
+            <div class="dashboard-actions">
+              <button class="dashboard-action-button" id="refreshPricesButton" type="button">Refresh Prices</button>
+            </div>
+          </div>
+
+          <div class="portfolio-overview-grid">
+            <div class="portfolio-chart-panel">
+              <div class="allocation-donut portfolio-chart" id="allocationDonut" role="img" aria-label="Portfolio allocation chart">
+                <div>
+                  <strong id="assetCount">0 Assets</strong>
+                  <span id="totalAssetValue">$0.00</span>
+                </div>
+              </div>
+              <p class="price-status-line"><span id="priceStatus">Prices not loaded</span><span id="lastPriceUpdate">Never refreshed</span></p>
+            </div>
+
+            <div class="portfolio-summary-grid">
+              <article class="metric-card"><span>Portfolio Value</span><strong id="portfolioValueMetric">$0.00</strong></article>
+              <article class="metric-card"><span>Invested Amount</span><strong id="investedMetric">$0.00</strong></article>
+              <article class="metric-card"><span>Total Profit/Loss</span><strong id="totalPnlMetric">$0.00</strong></article>
+              <article class="metric-card"><span>Unrealized P/L</span><strong id="unrealizedPnlMetric">$0.00</strong></article>
+              <article class="metric-card"><span>Realized P/L</span><strong id="realizedPnlMetric">$0.00</strong></article>
+              <article class="metric-card"><span>Total Return</span><strong id="returnMetric">0%</strong></article>
+            </div>
+          </div>
+
+          <div class="allocation-stats portfolio-stats">
+            <div><span>24H Change</span><strong id="assetDayChange">$0.00</strong></div>
+            <div><span>Highest-Value Holding</span><strong id="largestBalance">—</strong></div>
+            <div><span>Portfolio Age</span><strong id="portfolioAge">—</strong></div>
+            <div><span>Best 24H Asset</span><strong id="bestAsset">—</strong></div>
+            <div><span>Worst 24H Asset</span><strong id="worstAsset">—</strong></div>
+            <div><span>Win Rate</span><strong id="winRateMetric">0%</strong></div>
+            <div><span>Total Closed Trades</span><strong id="closedTradesMetric">0</strong></div>
+          </div>
+        </section>
+
+        <section class="weekly-performance" aria-labelledby="weeklyPerformanceTitle">
+          <div class="preview-panel-heading">
+            <div>
+              <span class="preview-label">Weekly Performance</span>
+              <h3 id="weeklyPerformanceTitle">PnL Calendar</h3>
+            </div>
+            <div class="week-controls" aria-label="Week controls">
+              <button class="dashboard-icon-button" id="previousWeekButton" type="button" aria-label="Previous month">‹</button>
+              <span class="preview-pill" id="calendarMonth">This month</span>
+              <button class="dashboard-icon-button" id="nextWeekButton" type="button" aria-label="Next month">›</button>
+              <button class="dashboard-action-button" id="todayWeekButton" type="button">Today</button>
+            </div>
+          </div>
+          <div class="pnl-calendar-weekdays" id="pnlCalendarWeekdays" aria-hidden="true"></div>
+          <div class="pnl-calendar-grid performance-grid" id="pnlCalendarGrid"></div>
+        </section>
+      </div>
+
+      <div class="dashboard-tab-panel" id="tradesPreview" role="tabpanel" hidden>
+        <section class="performance-card dashboard-image-panel dashboard-image-panel-large" aria-labelledby="tradeAnalyticsTitle">
+          <div class="preview-panel-heading">
+            <div>
+              <span class="preview-label">Performance</span>
+              <h3 id="tradeAnalyticsTitle">Trade analytics</h3>
+            </div>
+            <span class="preview-pill preview-pill-green" id="tradeWinPill">0% win rate</span>
+          </div>
+
+          <div class="performance-layout">
+            <div class="radar-card">
+              <svg class="radar-chart" viewBox="0 0 240 240" role="img" aria-label="Trading performance radar">
+                <polygon class="radar-grid" points="120,18 208,69 208,171 120,222 32,171 32,69"></polygon>
+                <polygon class="radar-grid radar-grid-mid" points="120,52 178,86 178,154 120,188 62,154 62,86"></polygon>
+                <polygon class="radar-grid radar-grid-low" points="120,86 149,103 149,137 120,154 91,137 91,103"></polygon>
+                <line x1="120" y1="120" x2="120" y2="18"></line>
+                <line x1="120" y1="120" x2="208" y2="69"></line>
+                <line x1="120" y1="120" x2="208" y2="171"></line>
+                <line x1="120" y1="120" x2="120" y2="222"></line>
+                <line x1="120" y1="120" x2="32" y2="171"></line>
+                <line x1="120" y1="120" x2="32" y2="69"></line>
+                <polygon class="radar-value" id="radarValue" points="120,120 120,120 120,120 120,120 120,120 120,120"></polygon>
+              </svg>
+            </div>
+
+            <div class="metric-stack">
+              <div class="metric-card"><span>Net P&amp;L</span><strong id="netPnlMetric">$0.00</strong></div>
+              <div class="metric-card"><span>Trade Win %</span><strong id="legacyWinRateMetric">0%</strong><div class="mini-gauge" id="winGauge"></div></div>
+              <div class="metric-card metric-card-wide"><span>Profit Factor</span><strong id="profitFactorMetric">—</strong><div class="ring-gauge" id="profitGauge"></div></div>
+              <div class="metric-card metric-card-wide"><span>Avg Win/Loss Trade</span><strong id="avgWinLossMetric">— / —</strong><div class="win-loss-bar"><span id="avgWinBar"></span></div></div>
+            </div>
+          </div>
+          <div class="score-meter">
+            <div class="score-meter-top"><span>Your Insight Score</span><strong id="insightScore">0</strong></div>
+            <div class="score-track"><span id="scoreFill"></span></div>
+            <div class="score-labels"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span></div>
+          </div><div class="analytics-chart-grid" id="analyticsChartGrid"><article class="dashboard-mini-chart"><h4>Cumulative P&amp;L</h4><div id="cumulativePnlChart"></div></article><article class="dashboard-mini-chart"><h4>Daily P&amp;L</h4><div id="dailyPnlChart"></div></article><article class="dashboard-mini-chart"><h4>P&amp;L by Asset</h4><div id="assetPnlChart"></div></article><article class="dashboard-mini-chart"><h4>Drawdown</h4><div id="drawdownChart"></div></article><article class="dashboard-mini-chart"><h4>Win/Loss Distribution</h4><div id="winLossChart"></div></article><article class="dashboard-mini-chart"><h4>P&amp;L by Weekday</h4><div id="weekdayPnlChart"></div></article></div></section><section class="trade-table dashboard-table-card" aria-labelledby="tradeTableTitle">
+          <div class="table-header">
+            <div>
+              <span class="preview-label">Journal</span>
+              <h3 id="tradeTableTitle">Trade table</h3>
+            </div>
+            <div class="dashboard-actions">
+              <label class="dashboard-field dashboard-field-inline" for="tradeFilter"><span>Status</span><select id="tradeFilter"><option value="all">All</option><option value="open">Open</option><option value="closed">Closed</option><option value="winning">Winning</option><option value="losing">Losing</option><option value="breakeven">Breakeven</option></select></label><label class="dashboard-field dashboard-field-inline" for="tradeTimeFilter"><span>Range</span><select id="tradeTimeFilter"><option value="all">All time</option><option value="today">Today</option><option value="week">This week</option><option value="month">This month</option><option value="last7">Last 7 days</option><option value="last30">Last 30 days</option><option value="last90">Last 90 days</option><option value="custom">Custom</option></select></label><label class="dashboard-field dashboard-field-inline" for="tradeAssetFilter"><span>Asset</span><select id="tradeAssetFilter"><option value="all">All assets</option></select></label><label class="dashboard-field dashboard-field-inline dashboard-custom-range" for="tradeStartDate"><span>From</span><input id="tradeStartDate" type="date" /></label><label class="dashboard-field dashboard-field-inline dashboard-custom-range" for="tradeEndDate"><span>To</span><input id="tradeEndDate" type="date" /></label><label class="dashboard-field dashboard-field-inline" for="tradeSort"><span>Sort</span><select id="tradeSort"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="highestProfit">Highest profit</option><option value="highestLoss">Highest loss</option></select></label>
+              <button class="dashboard-action-button" id="openTradeModalButton" type="button">Log Trade</button>
+            </div>
+          </div>
+          <div class="dashboard-tool-bar"><button class="dashboard-upload-button" id="tradeCsvButton" type="button">Upload CSV</button><input id="tradeCsvInput" type="file" accept=".csv,text/csv,application/csv" hidden /><span id="tradeUploadStatus">0 trades loaded</span></div>
+          <div class="dashboard-table trade-table-grid" aria-hidden="true"><span>Asset</span><span>P&amp;L</span></div>
+          <div class="trade-list" id="tradeList"></div>
+        </section>
+      </div>
+
+      <div class="dashboard-tab-panel" id="assetsPreview" role="tabpanel" hidden>
+        <section class="asset-table dashboard-table-card" aria-labelledby="assetTableTitle">
+          <div class="asset-table-header table-header">
+            <div>
+              <span class="preview-label">Holdings</span>
+              <h3 id="assetTableTitle">Asset table</h3>
+            </div>
+            <div class="dashboard-actions">
+              <label class="dashboard-field dashboard-field-inline" for="assetSearch"><span>Search</span><input id="assetSearch" type="search" placeholder="Search assets" /></label>
+              <label class="dashboard-field dashboard-field-inline" for="assetSort"><span>Sort by Type</span><select class="asset-sort-select" id="assetSort" aria-label="Sort portfolio assets"><option value="type">Type</option><option value="value">Value</option><option value="performance">Performance</option></select></label>
+              <label class="dashboard-field dashboard-field-inline" for="assetSortDirection"><span>Order</span><select id="assetSortDirection"><option value="desc">Descending</option><option value="asc">Ascending</option></select></label>
+              <button class="dashboard-action-button" id="openAssetModalButton" type="button">Add Asset</button>
+            </div>
+          </div>
+          <div class="dashboard-table asset-table-columns" aria-hidden="true"><span>Asset</span><span>Symbol</span><span>Qty</span><span>Avg Price</span><span>Live Price</span><span>Invested</span><span>Current</span><span>P/L</span><span>24H</span><span>Actions</span></div>
+          <div class="asset-list" id="assetList"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="dashboard-modal" id="assetModal" aria-hidden="true">
+    <form class="dashboard-modal-panel asset-log-form" id="assetLogForm" novalidate>
+      <div class="modal-heading"><div><span class="preview-label">Asset</span><h3 id="assetModalTitle">Add asset</h3></div><button class="modal-close" type="button" data-close-modal aria-label="Close asset form">×</button></div>
+      <input type="hidden" name="id" />
+      <label class="dashboard-field"><span>Asset name</span><input type="text" name="assetName" required /></label>
+      <label class="dashboard-field"><span>Asset symbol</span><input type="text" name="assetSymbol" required /></label>
+      <label class="dashboard-field"><span>Asset type</span><select name="assetType" required><option value="cryptocurrency">Cryptocurrency</option><option value="stock">Stock</option><option value="other">Other</option></select></label>
+      <label class="dashboard-field"><span>Supported cryptocurrency</span><select id="assetCatalogSelect"></select></label>
+      <input type="hidden" name="externalAssetId" />
+      <p class="field-help" id="coinIdHelp">Select a supported coin or choose Other / Custom Asset. Provider IDs are stored automatically.</p>
+      <label class="dashboard-field"><span>Quantity held</span><input type="number" name="quantity" min="0" step="any" required /></label>
+      <label class="dashboard-field"><span>Average purchase price</span><input type="number" name="averagePurchasePrice" min="0" step="any" required /></label>
+      <label class="dashboard-field"><span>Purchase date</span><input type="date" name="purchaseDate" required /></label>
+      <label class="dashboard-field"><span>Optional notes</span><textarea name="notes" rows="3"></textarea></label>
+      <p class="form-message" id="assetFormMessage" role="status" aria-live="polite"></p>
+      <button class="auth-submit" type="submit" id="assetSubmitButton">Save Asset</button>
+    </form>
+  </div>
+  <div class="dashboard-modal" id="csvPreviewModal" aria-hidden="true">
+    <div class="dashboard-modal-panel csv-preview-panel" role="dialog" aria-modal="true" aria-labelledby="csvPreviewTitle">
+      <div class="modal-heading"><div><span class="preview-label">CSV Import</span><h3 id="csvPreviewTitle">Preview trades</h3></div><button class="modal-close" type="button" data-close-modal aria-label="Cancel CSV import">×</button></div>
+      <div class="csv-preview-summary" id="csvPreviewSummary"></div>
+      <div class="csv-preview-columns" id="csvPreviewColumns"></div>
+      <div class="csv-preview-table" id="csvPreviewTable"></div>
+      <div class="csv-preview-errors" id="csvPreviewErrors"></div>
+      <div class="modal-actions"><button class="dashboard-action-button" type="button" data-close-modal>Cancel</button><button class="dashboard-action-button" id="confirmCsvImportButton" type="button">Import valid trades</button></div>
+    </div>
+  </div>
+
+  <div class="dashboard-modal" id="tradeModal" aria-hidden="true">
+    <form class="dashboard-modal-panel" id="tradeForm" novalidate>
+      <div class="modal-heading"><div><span class="preview-label">Trade</span><h3 id="tradeModalTitle">Log trade</h3></div><button class="modal-close" type="button" data-close-modal aria-label="Close trade form">×</button></div>
+      <input type="hidden" name="id" />
+      <label class="dashboard-field"><span>Asset</span><select name="assetId" id="tradeAssetSelect" required></select></label>
+      <label class="dashboard-field"><span>Trade direction/type</span><select name="tradeType" required><option value="buy">Buy</option><option value="sell">Sell</option><option value="long">Long</option><option value="short">Short</option></select></label>
+      <label class="dashboard-field"><span>Entry price</span><input type="number" name="entryPrice" min="0" step="any" required /></label>
+      <label class="dashboard-field"><span>Exit price</span><input type="number" name="exitPrice" min="0" step="any" /></label>
+      <label class="dashboard-field"><span>Quantity</span><input type="number" name="quantity" min="0" step="any" required /></label>
+      <label class="dashboard-field"><span>Fees</span><input type="number" name="fees" min="0" step="any" value="0" /></label>
+      <label class="dashboard-field"><span>Open date</span><input type="date" name="openDate" required /></label>
+      <label class="dashboard-field"><span>Close date</span><input type="date" name="closeDate" /></label>
+      <label class="dashboard-field"><span>Status</span><select name="status" required><option value="open">Open</option><option value="closed">Closed</option></select></label>
+      <label class="dashboard-field"><span>Optional notes</span><textarea name="notes" rows="3"></textarea></label>
+      <p class="form-message" id="tradeFormMessage" role="status" aria-live="polite"></p>
+      <button class="auth-submit" type="submit" id="tradeSubmitButton">Save Trade</button>
+    </form>
+  </div>
+
+  <div class="dashboard-modal" id="confirmModal" aria-hidden="true">
+    <div class="dashboard-modal-panel confirmation-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-heading"><div><span class="preview-label">Confirm</span><h3 id="confirmTitle">Delete item?</h3></div><button class="modal-close" type="button" data-close-modal aria-label="Cancel delete">×</button></div>
+      <p id="confirmMessage">This action cannot be undone.</p>
+      <div class="modal-actions"><button class="dashboard-action-button" type="button" data-close-modal>Cancel</button><button class="danger-button" id="confirmDeleteButton" type="button">Delete</button></div>
+    </div>
+  </div>
+
+  <script src="crypto-catalog.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
+
+
+
+
