@@ -50,6 +50,7 @@ const el = {
   tradeFilter: $("#tradeFilter"),
   tradeSort: $("#tradeSort"),
   tradeAsset: $("#tradeAssetSelect"),
+  tradeAssetList: $("#tradeAssetList"),
   csvButton: $("#tradeCsvButton"),
   csv: $("#tradeCsvInput"),
   upload: $("#tradeUploadStatus"),
@@ -249,6 +250,15 @@ function normalizeTrade(trade) {
 
 function asset(rowId) {
   return state.assets.find((item) => item.id === rowId);
+}
+
+function assetLabel(assetRow) {
+  if (!assetRow) return "";
+  return `${assetRow.assetName || assetRow.assetSymbol} (${assetRow.assetSymbol})`;
+}
+
+function cleanSymbol(value) {
+  return String(value || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/USD$|USDT$/, "");
 }
 
 function assetPrice(assetRow) {
@@ -735,9 +745,11 @@ function openTrade(rowId = "") {
   el.tradeForm.reset();
   el.tradeMsg.textContent = "";
   const row = rowId ? state.trades.find((item) => item.id === rowId) : null;
+  const linkedAsset = asset(row?.assetId);
   const fields = el.tradeForm.elements;
   fields.id.value = row?.id || "";
-  fields.assetId.value = row?.assetId || state.assets[0]?.id || "";
+  fields.assetId.value = row?.assetId || "";
+  fields.assetInput.value = linkedAsset ? assetLabel(linkedAsset) : row?.assetSymbol || "";
   fields.tradeType.value = row?.tradeType || "long";
   fields.entryPrice.value = row?.entryPrice || "";
   fields.exitPrice.value = row?.exitPrice ?? "";
@@ -752,12 +764,12 @@ function openTrade(rowId = "") {
 }
 
 function renderAssetOptions() {
-  el.tradeAsset.replaceChildren(...(state.assets.length ? state.assets.map((row) => {
+  el.tradeAssetList?.replaceChildren(...state.assets.map((row) => {
     const option = document.createElement("option");
-    option.value = row.id;
-    option.textContent = `${row.assetName} (${row.assetSymbol})`;
+    option.value = assetLabel(row);
+    option.label = row.assetSymbol;
     return option;
-  }) : [Object.assign(document.createElement("option"), { value: "", textContent: "Add an asset first" })]));
+  }));
 }
 
 function assetFromForm(formData) {
@@ -782,27 +794,61 @@ function assetFromForm(formData) {
   return row;
 }
 
+function tradeAssetFromForm(formData) {
+  const typed = String(formData.get("assetInput") || "").trim();
+  const existingById = asset(formData.get("assetId"));
+  if (existingById && (!typed || typed === assetLabel(existingById))) return existingById;
+  if (!typed) throw new Error("Asset is required.");
+
+  const symbolFromParentheses = typed.match(/\(([A-Z0-9.-]+)\)\s*$/i)?.[1];
+  const symbol = cleanSymbol(symbolFromParentheses || typed.split(/\s+/)[0] || typed);
+  if (!symbol) throw new Error("Asset needs at least one letter or number.");
+  const normalizedTyped = typed.toLowerCase();
+  const existing = state.assets.find((item) => {
+    const labels = [assetLabel(item), item.assetName, item.assetSymbol].map((value) => String(value || "").toLowerCase());
+    return labels.includes(normalizedTyped) || item.assetSymbol === symbol;
+  });
+  if (existing) return existing;
+
+  const catalogItem = catalog.find((item) => item.symbol === symbol || item.name.toLowerCase() === normalizedTyped);
+  const newAsset = normalizeAsset({
+    assetName: catalogItem?.name || typed.replace(/\s*\([^)]+\)\s*$/, "").trim() || symbol,
+    assetSymbol: catalogItem?.symbol || symbol,
+    assetType: catalogItem ? "cryptocurrency" : "other",
+    externalAssetId: catalogItem?.providerId || coin[symbol] || "",
+    quantity: formData.get("quantity") || 1,
+    averagePurchasePrice: formData.get("entryPrice") || 1,
+    purchaseDate: formData.get("openDate") || key(new Date()),
+  });
+  state.assets.push(newAsset);
+  return newAsset;
+}
+
 function tradeFromForm(formData) {
-  const linkedAsset = asset(formData.get("assetId"));
+  const entryPrice = number(formData.get("entryPrice"));
+  const exitPrice = formData.get("exitPrice") === "" ? null : number(formData.get("exitPrice"));
+  const quantity = number(formData.get("quantity"));
+  const status = formData.get("status");
+  if (entryPrice <= 0) throw new Error("Entry price must be valid.");
+  if (quantity <= 0) throw new Error("Quantity must be greater than zero.");
+  if (status === "closed" && (!exitPrice || exitPrice <= 0)) throw new Error("Closed trades require an exit price.");
+  if (status === "closed" && !formData.get("closeDate")) throw new Error("Closed trades require a close date.");
+
+  const linkedAsset = tradeAssetFromForm(formData);
   const row = normalizeTrade({
     id: formData.get("id") || id("trade"),
-    assetId: formData.get("assetId"),
+    assetId: linkedAsset.id,
     assetSymbol: linkedAsset?.assetSymbol || "",
     tradeType: formData.get("tradeType"),
-    entryPrice: formData.get("entryPrice"),
-    exitPrice: formData.get("exitPrice") === "" ? null : formData.get("exitPrice"),
-    quantity: formData.get("quantity"),
+    entryPrice,
+    exitPrice,
+    quantity,
     fees: formData.get("fees"),
     openDate: formData.get("openDate"),
     closeDate: formData.get("closeDate"),
-    status: formData.get("status"),
+    status,
     notes: String(formData.get("notes") || "").trim(),
   });
-  if (!linkedAsset) throw new Error("Select an asset first.");
-  if (row.entryPrice <= 0) throw new Error("Entry price must be valid.");
-  if (row.quantity <= 0) throw new Error("Quantity must be greater than zero.");
-  if (row.status === "closed" && (!row.exitPrice || row.exitPrice <= 0)) throw new Error("Closed trades require an exit price.");
-  if (row.status === "closed" && !row.closeDate) throw new Error("Closed trades require a close date.");
   return row;
 }
 
@@ -910,7 +956,7 @@ async function importCsv(file) {
   let imported = 0;
   let skipped = 0;
   rows.forEach((row) => {
-    const symbol = String(field(row, ["symbol", "asset", "ticker", "coin", "instrument", "market", "pair"]) || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/USD$|USDT$/, "");
+    const symbol = cleanSymbol(field(row, ["symbol", "asset", "ticker", "coin", "instrument", "market", "pair"]));
     const pnl = field(row, ["pnl", "pl", "netpnl", "netpl", "profit", "profitloss", "realizedpnl", "realizedpl", "amount"]);
     const entry = field(row, ["buyPrice", "boughtPrice", "purchasePrice", "entryPrice", "entry", "entryprice", "openprice", "price", "avgprice"]);
     const exit = field(row, ["sellPrice", "soldPrice", "exitPrice", "exit", "exitprice", "closeprice", "closingprice"]);
@@ -1024,7 +1070,7 @@ function events() {
     }
   });
 
-  el.tradeForm.addEventListener("submit", (event) => {
+  el.tradeForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     el.tradeSubmit.disabled = true;
     try {
@@ -1033,6 +1079,7 @@ function events() {
       index >= 0 ? state.trades[index] = row : state.trades.push(row);
       saveLocal();
       close();
+      await refresh({ silent: true });
       focusCalendarOnLatestTrade();
       render();
       notify("Trade saved.", "success");

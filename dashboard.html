@@ -215,7 +215,8 @@
     <form class="dashboard-modal-panel" id="tradeForm" novalidate>
       <div class="modal-heading"><div><span class="preview-label">Trade</span><h3 id="tradeModalTitle">Log trade</h3></div><button class="modal-close" type="button" data-close-modal aria-label="Close trade form">×</button></div>
       <input type="hidden" name="id" />
-      <label class="dashboard-field"><span>Asset</span><select name="assetId" id="tradeAssetSelect" required></select></label>
+      <input type="hidden" name="assetId" />
+      <label class="dashboard-field"><span>Asset</span><input type="text" name="assetInput" id="tradeAssetSelect" list="tradeAssetList" placeholder="Type any asset" autocomplete="off" required /><datalist id="tradeAssetList"></datalist></label>
       <label class="dashboard-field"><span>Trade direction/type</span><select name="tradeType" required><option value="buy">Buy</option><option value="sell">Sell</option><option value="long">Long</option><option value="short">Short</option></select></label>
       <label class="dashboard-field"><span>Entry price</span><input type="number" name="entryPrice" min="0" step="any" required /></label>
       <label class="dashboard-field"><span>Exit price</span><input type="number" name="exitPrice" min="0" step="any" /></label>
