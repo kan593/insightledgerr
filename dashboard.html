@@ -24,7 +24,6 @@
   <main class="dashboard-main">
     <section class="dashboard-hero dashboard-hero-compact">
       <div>
-        <p class="dashboard-kicker" id="dashboardStatus">Loading dashboard.</p>
         <h1>Insight<br /><span>Dashboard.</span></h1>
       </div>
       <p class="dashboard-email" id="dashboardEmail">account@insightledger.local</p>
@@ -119,7 +118,7 @@
 
           <div class="performance-layout">
             <div class="radar-card">
-              <svg class="radar-chart" viewBox="0 0 240 240" role="img" aria-label="Trading performance radar">
+              <svg class="radar-chart" viewBox="-24 -24 288 288" role="img" aria-label="Trading performance radar">
                 <polygon class="radar-grid" points="120,18 208,69 208,171 120,222 32,171 32,69"></polygon>
                 <polygon class="radar-grid radar-grid-mid" points="120,52 178,86 178,154 120,188 62,154 62,86"></polygon>
                 <polygon class="radar-grid radar-grid-low" points="120,86 149,103 149,137 120,154 91,137 91,103"></polygon>
@@ -130,6 +129,12 @@
                 <line x1="120" y1="120" x2="32" y2="171"></line>
                 <line x1="120" y1="120" x2="32" y2="69"></line>
                 <polygon class="radar-value" id="radarValue" points="120,120 120,120 120,120 120,120 120,120 120,120"></polygon>
+                <text class="radar-label-svg radar-label-top" x="120" y="1">Win %</text>
+                <text class="radar-label-svg radar-label-right" x="222" y="68">Profit Factor</text>
+                <text class="radar-label-svg radar-label-right" x="222" y="176">Avg W/L</text>
+                <text class="radar-label-svg radar-label-bottom" x="120" y="249">Recovery</text>
+                <text class="radar-label-svg radar-label-left" x="18" y="176">Max DD</text>
+                <text class="radar-label-svg radar-label-left" x="18" y="68">Consistency</text>
               </svg>
             </div>
 
@@ -151,11 +156,10 @@
               <h3 id="tradeTableTitle">Trade table</h3>
             </div>
             <div class="dashboard-actions">
-              <label class="dashboard-field dashboard-field-inline" for="tradeFilter"><span>Status</span><select id="tradeFilter"><option value="all">All</option><option value="open">Open</option><option value="closed">Closed</option><option value="winning">Winning</option><option value="losing">Losing</option><option value="breakeven">Breakeven</option></select></label><label class="dashboard-field dashboard-field-inline" for="tradeTimeFilter"><span>Range</span><select id="tradeTimeFilter"><option value="all">All time</option><option value="today">Today</option><option value="week">This week</option><option value="month">This month</option><option value="last7">Last 7 days</option><option value="last30">Last 30 days</option><option value="last90">Last 90 days</option><option value="custom">Custom</option></select></label><label class="dashboard-field dashboard-field-inline" for="tradeAssetFilter"><span>Asset</span><select id="tradeAssetFilter"><option value="all">All assets</option></select></label><label class="dashboard-field dashboard-field-inline dashboard-custom-range" for="tradeStartDate"><span>From</span><input id="tradeStartDate" type="date" /></label><label class="dashboard-field dashboard-field-inline dashboard-custom-range" for="tradeEndDate"><span>To</span><input id="tradeEndDate" type="date" /></label><label class="dashboard-field dashboard-field-inline" for="tradeSort"><span>Sort</span><select id="tradeSort"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="highestProfit">Highest profit</option><option value="highestLoss">Highest loss</option></select></label>
-              <button class="dashboard-action-button" id="openTradeModalButton" type="button">Log Trade</button>
+              <label class="dashboard-field dashboard-field-inline" for="tradeFilter"><span>Status</span><select id="tradeFilter"><option value="all">All</option><option value="open">Open</option><option value="closed">Closed</option><option value="winning">Winning</option><option value="losing">Losing</option><option value="breakeven">Breakeven</option></select></label><label class="dashboard-field dashboard-field-inline" for="tradeTimeFilter"><span>Range</span><select id="tradeTimeFilter"><option value="all">All time</option><option value="today">Today</option><option value="week">This week</option><option value="month">This month</option><option value="last7">Last 7 days</option><option value="last30">Last 30 days</option><option value="last90">Last 90 days</option><option value="custom">Custom</option></select></label><label class="dashboard-field dashboard-field-inline dashboard-custom-range" for="tradeStartDate"><span>From</span><input id="tradeStartDate" type="date" /></label><label class="dashboard-field dashboard-field-inline dashboard-custom-range" for="tradeEndDate"><span>To</span><input id="tradeEndDate" type="date" /></label><label class="dashboard-field dashboard-field-inline" for="tradeSort"><span>Sort</span><select id="tradeSort"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="highestProfit">Highest profit</option><option value="highestLoss">Highest loss</option></select></label>
             </div>
           </div>
-          <div class="dashboard-tool-bar"><button class="dashboard-upload-button" id="tradeCsvButton" type="button">Upload CSV</button><input id="tradeCsvInput" type="file" accept=".csv,text/csv,application/csv" hidden /><span id="tradeUploadStatus">0 trades loaded</span></div>
+          <div class="dashboard-tool-bar"><button class="dashboard-upload-button" id="tradeCsvButton" type="button">Upload CSV</button><input id="tradeCsvInput" type="file" hidden /><span id="tradeUploadStatus">0 trades loaded</span></div>
           <div class="dashboard-table trade-table-grid" aria-hidden="true"><span>Asset</span><span>P&amp;L</span></div>
           <div class="trade-list" id="tradeList"></div>
         </section>
@@ -188,10 +192,10 @@
       <input type="hidden" name="id" />
       <label class="dashboard-field"><span>Asset name</span><input type="text" name="assetName" required /></label>
       <label class="dashboard-field"><span>Asset symbol</span><input type="text" name="assetSymbol" required /></label>
-      <label class="dashboard-field"><span>Asset type</span><select name="assetType" required><option value="cryptocurrency">Cryptocurrency</option><option value="stock">Stock</option><option value="other">Other</option></select></label>
+      <label class="dashboard-field"><span>Asset type</span><select name="assetType" required><option value="cryptocurrency">Cryptocurrency</option><option value="stock">Stock</option></select></label>
       <label class="dashboard-field"><span>Supported cryptocurrency</span><select id="assetCatalogSelect"></select></label>
       <input type="hidden" name="externalAssetId" />
-      <p class="field-help" id="coinIdHelp">Select a supported coin or choose Other / Custom Asset. Provider IDs are stored automatically.</p>
+      <p class="field-help" id="coinIdHelp">Select a supported coin for crypto assets. Stock assets can be entered manually.</p>
       <label class="dashboard-field"><span>Quantity held</span><input type="number" name="quantity" min="0" step="any" required /></label>
       <label class="dashboard-field"><span>Average purchase price</span><input type="number" name="averagePurchasePrice" min="0" step="any" required /></label>
       <label class="dashboard-field"><span>Purchase date</span><input type="date" name="purchaseDate" required /></label>

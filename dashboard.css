@@ -423,6 +423,7 @@
 .radar-chart {
   width: 100%;
   max-width: 340px;
+  overflow: visible;
 }
 
 .radar-chart line,
@@ -438,11 +439,39 @@
   stroke-width: 2;
 }
 
+.radar-label-svg {
+  fill: rgba(255, 255, 255, 0.66);
+  font: 700 9px "Inter", sans-serif;
+  pointer-events: none;
+  dominant-baseline: middle;
+}
+
+.radar-label-top,
+.radar-label-bottom {
+  text-anchor: middle;
+}
+
+.radar-label-top {
+  dominant-baseline: auto;
+}
+
+.radar-label-bottom {
+  dominant-baseline: hanging;
+}
+
+.radar-label-right {
+  text-anchor: start;
+}
+
+.radar-label-left {
+  text-anchor: end;
+}
+
 .mini-gauge,
 .ring-gauge {
   position: absolute;
   right: 16px;
-  top: 42px;
+  top: 28px;
   width: 70px;
   height: 70px;
   border-radius: 50%;
@@ -453,7 +482,7 @@
 .ring-gauge::after {
   content: "";
   position: absolute;
-  inset: 13px;
+  inset: 9px;
   border-radius: 50%;
   background: #111620;
 }
@@ -505,80 +534,194 @@
   background: linear-gradient(90deg, #7357ff, #ff7b61 36%, #f3c744 58%, #9bd91f 78%, #2f8f55);
 }
 
+.weekly-performance {
+  max-width: 1260px;
+  margin-inline: auto;
+  padding: clamp(34px, 5vw, 78px);
+  border-radius: 22px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.015)),
+    #252a32;
+}
+
+.weekly-performance .preview-label {
+  display: none;
+}
+
+.weekly-performance .preview-panel-heading {
+  align-items: flex-start;
+}
+
+.weekly-performance .preview-panel-heading h3 {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: clamp(44px, 7vw, 76px);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.weekly-performance .week-controls {
+  align-items: center;
+  gap: 6px;
+  margin-top: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035)),
+    rgba(17, 21, 27, 0.46);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 36px rgba(0, 0, 0, 0.14);
+  padding: 6px;
+}
+
+.weekly-performance .preview-pill {
+  min-width: 122px;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.065)),
+    rgba(55, 60, 68, 0.72);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.weekly-performance .dashboard-icon-button,
+.weekly-performance .dashboard-action-button {
+  min-height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.055)),
+    rgba(49, 54, 62, 0.72);
+  color: rgba(255, 255, 255, 0.94);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.weekly-performance .dashboard-icon-button:hover,
+.weekly-performance .dashboard-action-button:hover {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.075)),
+    rgba(64, 70, 79, 0.78);
+}
+
+.weekly-performance .dashboard-icon-button {
+  width: 38px;
+  padding: 0;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.weekly-performance .dashboard-action-button {
+  padding: 0 16px;
+  font-size: 13px;
+}
+
 .pnl-calendar-weekdays,
 .pnl-calendar-grid {
+  width: min(1030px, 100%);
+  margin-inline: auto;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
 }
 
 .pnl-calendar-weekdays {
-  margin-top: 24px;
+  margin-top: 34px;
+  padding: 16px 10px 0;
+  border: 8px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .pnl-calendar-weekdays span {
-  min-height: 34px;
+  min-height: 56px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
-  background: var(--dashboard-neutral-bg);
-  color: var(--dashboard-muted-text);
-  font-size: 12px;
-  font-weight: 700;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: clamp(16px, 2.6vw, 30px);
+  font-weight: 400;
 }
 
 .pnl-calendar-grid {
-  margin-top: 10px;
+  gap: 16px 10px;
+  padding: 16px 10px 22px;
+  border: 8px solid rgba(255, 255, 255, 0.05);
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .pnl-day {
   min-width: 0;
-  min-height: 92px;
+  min-height: 132px;
+  border: 0;
+  border-radius: 6px;
   color: #ffffff;
   cursor: default;
+  display: grid;
+  place-items: center;
+  align-content: center;
   font-family: "Inter", sans-serif;
   font-weight: 700;
-  padding: 12px;
-  text-align: left;
-  transition: transform 0.18s ease, border-color 0.18s ease;
+  padding: 14px 8px;
+  text-align: center;
+  transition: transform 0.18s ease, filter 0.18s ease;
 }
 
 .pnl-day:hover {
   transform: translateY(-2px);
+  filter: brightness(1.04);
 }
 
 .pnl-day strong,
+.pnl-day span,
 .pnl-day small {
   display: block;
+  line-height: 1.05;
 }
 
 .pnl-day strong {
-  font-size: 18px;
-  line-height: 1;
+  font-size: clamp(20px, 3vw, 32px);
+  overflow-wrap: anywhere;
+}
+
+.pnl-day span {
+  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: clamp(11px, 1.6vw, 16px);
+  font-weight: 400;
 }
 
 .pnl-day small {
-  margin-top: 14px;
-  color: var(--dashboard-muted-text);
-  font-size: 13px;
-  line-height: 1.4;
+  margin-top: 3px;
+  color: rgba(255, 255, 255, 0.42);
+  font-size: clamp(10px, 1.2vw, 13px);
+  font-weight: 400;
   text-transform: none;
 }
 
 .pnl-day-win {
-  border-color: var(--dashboard-positive-border);
-  background: var(--dashboard-positive-bg);
+  background: rgba(91, 140, 113, 0.96);
 }
 
 .pnl-day-loss {
-  border-color: var(--dashboard-negative-border);
-  background: var(--dashboard-negative-bg);
+  background: rgba(210, 111, 115, 0.98);
 }
 
 .pnl-day-flat {
-  border-color: var(--dashboard-neutral-border);
-  background: var(--dashboard-neutral-bg);
+  background: rgba(88, 93, 101, 0.9);
 }
 
 .dashboard-tool-bar {
@@ -955,10 +1098,27 @@
     flex-direction: column;
   }
 
+  .weekly-performance .week-controls {
+    width: fit-content;
+    max-width: 100%;
+    align-items: center;
+    align-self: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
   .dashboard-field-inline,
   .dashboard-action-button,
   .dashboard-icon-button {
     width: 100%;
+  }
+
+  .weekly-performance .dashboard-icon-button {
+    width: 38px;
+  }
+
+  .weekly-performance .dashboard-action-button {
+    width: auto;
   }
 
   .portfolio-summary-grid,
@@ -1001,20 +1161,20 @@
 
   .pnl-calendar-weekdays,
   .pnl-calendar-grid {
-    grid-template-columns: repeat(7, minmax(34px, 1fr));
+    grid-template-columns: repeat(5, minmax(56px, 1fr));
     gap: 4px;
     overflow-x: auto;
     padding-bottom: 2px;
   }
 
   .pnl-calendar-weekdays span {
-    min-width: 34px;
+    min-width: 56px;
     min-height: 28px;
     font-size: 10px;
   }
 
   .pnl-day {
-    min-width: 34px;
+    min-width: 56px;
     min-height: 86px;
     padding: 8px 6px;
   }
@@ -1185,6 +1345,50 @@
   color: #ffd5d9;
   font-size: 13px;
   font-weight: 700;
+}
+
+/* Keep the dashboard responsive while preserving the dark card styling. */
+.dashboard-page .dashboard-hero,
+.dashboard-page .dashboard-preview,
+.dashboard-page .portfolio-overview,
+.dashboard-page .weekly-performance,
+.dashboard-page .dashboard-image-panel,
+.dashboard-page .dashboard-table-card,
+.dashboard-page .dashboard-modal-panel,
+.dashboard-page .portfolio-chart-panel,
+.dashboard-page .metric-card,
+.dashboard-page .portfolio-stats div,
+.dashboard-page .pnl-day,
+.dashboard-page .dashboard-empty-state,
+.dashboard-page .dashboard-table > span,
+.dashboard-page .asset-row,
+.dashboard-page .trade-row,
+.dashboard-page .dashboard-mini-chart {
+  box-shadow: none;
+}
+
+.dashboard-page .dashboard-modal {
+  backdrop-filter: none;
+}
+
+.dashboard-page .pnl-day,
+.dashboard-page .dashboard-upload-button,
+.dashboard-page .dashboard-action-button,
+.dashboard-page .dashboard-icon-button,
+.dashboard-page .dashboard-switch-button {
+  transition: none;
+}
+
+.dashboard-page .pnl-day:hover {
+  filter: none;
+}
+
+.dashboard-page .dashboard-tab-panel,
+.dashboard-page .weekly-performance,
+.dashboard-page .dashboard-image-panel,
+.dashboard-page .dashboard-table-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 900px;
 }
 
 .dashboard-page .pnl-day.is-muted {

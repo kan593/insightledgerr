@@ -198,7 +198,7 @@ function session() {
   const demo = readJson("insightLedgerUser", {});
   state.user = { email: demo.email || "account@insightledger.local" };
   el.email.textContent = state.user.email;
-  el.status.textContent = "Signed in locally.";
+  if (el.status) el.status.textContent = "";
 }
 
 function loadData() {
@@ -270,8 +270,12 @@ function assetPrice(assetRow) {
   return { price: assetRow.averagePurchasePrice, change24h: 0, stale: false };
 }
 
+function isPortfolioAsset(assetRow) {
+  return ["cryptocurrency", "stock"].includes(assetRow.assetType);
+}
+
 function assetRows() {
-  return state.assets.map((item) => {
+  return state.assets.filter(isPortfolioAsset).map((item) => {
     const live = assetPrice(item);
     const invested = round(item.quantity * item.averagePurchasePrice);
     const currentValue = round(item.quantity * live.price);
@@ -464,29 +468,39 @@ function radar(values) {
 }
 
 function renderCalendar(rows) {
-  const names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
   const month = startMonth(state.month);
   const last = new Date(month.getFullYear(), month.getMonth() + 1, 0);
   const today = key(new Date());
-  const firstOffset = month.getDay();
-  const cellCount = Math.ceil((firstOffset + last.getDate()) / 7) * 7;
+  const tradingDays = [];
+  for (let date = new Date(month); date <= last; date = addDays(date, 1)) {
+    const day = date.getDay();
+    if (day >= 1 && day <= 5) tradingDays.push(new Date(date));
+  }
+  const cellCount = Math.max(20, Math.ceil(tradingDays.length / 5) * 5);
 
   el.monthLabel.textContent = month.toLocaleDateString(undefined, { month: "long", year: "numeric" });
   el.weekdays.replaceChildren(...names.map((name) => Object.assign(document.createElement("span"), { textContent: name })));
   el.grid.replaceChildren(...Array.from({ length: cellCount }, (_, index) => {
-    const date = addDays(month, index - firstOffset);
-    const dateKey = key(date);
-    const muted = date.getMonth() !== month.getMonth();
+    const date = tradingDays[index];
+    const dateKey = date ? key(date) : "";
+    const muted = !date;
     const trades = muted ? [] : rows.filter((trade) => trade.status === "closed" && tradeCalendarDate(trade) === dateKey);
     const net = trades.reduce((sum, trade) => sum + trade.net, 0);
+    const wins = trades.filter((trade) => trade.net > 0).length;
+    const winRate = trades.length ? wins / trades.length * 100 : 100;
     const button = document.createElement("button");
-    const day = document.createElement("strong");
-    const value = document.createElement("small");
+    const value = document.createElement("strong");
+    const count = document.createElement("span");
+    const rate = document.createElement("small");
+    const tradeWord = "Trade";
     button.type = "button";
     button.className = `pnl-day ${net > 0 ? "pnl-day-win" : net < 0 ? "pnl-day-loss" : "pnl-day-flat"}${muted ? " is-muted" : ""}${dateKey === today ? " is-today" : ""}`;
-    day.textContent = date.getDate();
-    value.textContent = muted || !trades.length ? "" : `${net >= 0 ? "+" : ""}${money(net)}`;
-    button.append(day, value);
+    button.setAttribute("aria-label", date ? `${date.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}: ${money(net)}, ${trades.length} ${tradeWord}, ${Math.round(winRate)}% win rate` : "No trading day");
+    value.textContent = money(net);
+    count.textContent = `${trades.length} ${tradeWord}`;
+    rate.textContent = `${Math.round(winRate)}%`;
+    button.append(value, count, rate);
     return button;
   }));
 }
@@ -537,7 +551,7 @@ function renderTrades(rows) {
   const list = rows.filter((trade) => filter === "all" || trade.status === filter || trade.outcome === filter);
   list.sort((a, b) => sort === "oldest" ? new Date(a.closeDate || a.openDate) - new Date(b.closeDate || b.openDate) : sort === "highestProfit" ? b.net - a.net : sort === "highestLoss" ? a.net - b.net : new Date(b.closeDate || b.openDate) - new Date(a.closeDate || a.openDate));
   if (!list.length) {
-    el.tradeList.replaceChildren(empty("No trades logged yet.", "Log Trade", () => openTrade()));
+    el.tradeList.replaceChildren(empty("No trades loaded yet."));
     return;
   }
   el.tradeList.replaceChildren(...list.map(tradeRow));
@@ -568,7 +582,8 @@ function tradeRow(rowData) {
 function empty(message, label, fn) {
   const box = document.createElement("div");
   box.className = "dashboard-empty-state";
-  box.append(Object.assign(document.createElement("p"), { textContent: message }), actionButton(label, fn, "dashboard-action-button"));
+  box.append(Object.assign(document.createElement("p"), { textContent: message }));
+  if (label && fn) box.append(actionButton(label, fn, "dashboard-action-button"));
   return box;
 }
 
@@ -971,7 +986,7 @@ async function importCsv(file) {
       linkedAsset = normalizeAsset({
         assetName: catalogItem?.name || symbol,
         assetSymbol: symbol,
-        assetType: catalogItem ? "cryptocurrency" : "other",
+        assetType: catalogItem ? "cryptocurrency" : "trade-instrument",
         externalAssetId: catalogItem?.providerId || coin[symbol] || "",
         quantity: 1,
         averagePurchasePrice: fallbackPrice,
@@ -1034,7 +1049,7 @@ function events() {
   }));
 
   el.openAsset.addEventListener("click", () => openAsset());
-  el.openTrade.addEventListener("click", () => openTrade());
+  el.openTrade?.addEventListener("click", () => openTrade());
   el.refresh.addEventListener("click", () => refresh());
   $("#previousWeekButton").addEventListener("click", () => { state.month = startMonth(new Date(state.month.getFullYear(), state.month.getMonth() - 1, 1)); render(); });
   $("#nextWeekButton").addEventListener("click", () => { state.month = startMonth(new Date(state.month.getFullYear(), state.month.getMonth() + 1, 1)); render(); });
